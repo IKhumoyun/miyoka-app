@@ -13,7 +13,7 @@ const all = Object.keys(D.TABS), aside = ["pet", "typing"];
 D.S = {
   show: Object.fromEntries(all.map(t => [t, true])), order: all.filter(t => !aside.includes(t)),
   tools: ["timer", "world", "currency", "color", "calculator", "countdown", "teleprompter", "zen", "darts", "mirror", "devices", "sound", "screen"], layout: "tabs", place: "top",
-  hover: true, delay: .12, edge: true, drags: true, glass: false, clear: .5, pinned: false, dark: window.MODE?.now === "dark",
+  hover: true, delay: .12, edge: true, drags: true, theme: "black", glass: false, clear: .5, pinned: false, dark: window.MODE?.now === "dark",
   name: "Alex", greet: true, quote: true, weather: true, city: "London", dayStart: "09:00", dayEnd: "18:00", apps: ["Safari", "Mail", "Calendar", "Notes", "Messages", "Photos", "Music", "Settings"],
   whenPaused: false, focus: 25, rest: 5, long: 15, bell: true, again: 5, dates: true, sun: true, minutes: 1, pet: "cat", petName: "Miyoka", petAt: "everywhere", beside: true, wanders: true, lyrics: false, lyricsOpen: false, walkMinutes: 5, walkTimes: 2, plays: true, wears: "", season: false, format: "HEX", copies: true, record: true,
   figures: { cpu: true, gpu: true, memory: true, swap: true, disk: true, network: true, battery: true, devices: true }, every: 2, disconnected: true, claude: true, misc: {},
@@ -40,7 +40,7 @@ D.fit = () => {
   notch.dataset.place = pages[current].bare ? "top" : S.place;
   notch.classList.toggle("glass", S.glass); notch.style.setProperty("--alpha", .9 - S.clear * .7);
   document.body.classList.toggle("night", S.dark);
-  D.place?.();
+  D.theme?.(); D.place?.();
 };
 const tip = (t, i) => `<em>${D.TABS[t]}${i < 9 ? ` <small>⌘${i + 1}</small>` : ""}</em>`;
 D.header = () => {

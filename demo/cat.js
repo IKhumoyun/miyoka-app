@@ -12,7 +12,7 @@ const ALL = { L: "#fff1dc", E: "#1b1b1b", P: "#f07c8c", R: "#e5484d" }, PACE = {
 const WEAR = { cap: [".CCC.", "CCCCCC"], crown: ["G.G.G", "GGGGG"], santa: [".RRR.", "WRRRR", "WWWWW"] }, CLOTH = { C: "#3e7be0", G: "#ffc83d", R: "#e5484d", W: "#f4f7ff", K: "#4c8df6", k: "#f4f7ff" };
 const HEAD = { cat: [6, 10, 1, 10], dog: [5, 8, 0, 9], dino: [5, 7, 0, 9] }, NECK = { cat: [9, 6], dog: [8, 5], dino: [6, 5] }; // rows of the head, its first column, a hat's lowest row and column
 // What the visitor's own pet has on: in December its hat, whatever else it wears.
-D.outfit = () => { const w = D.S.wears ? [D.S.wears] : []; if (D.st?.music.on) return [...w.filter(x => x === "scarf"), "headphones"]; return D.S.season && new Date().getMonth() === 11 ? [...w.filter(x => x === "scarf"), "santa"] : w; };
+D.outfit = () => { const w = D.S.wears ? [D.S.wears] : []; if (D.S.theme === "snowy" && !w.includes("scarf")) w.unshift("scarf"); if (D.st?.music.on) return [...w.filter(x => x === "scarf"), "headphones"]; return D.S.season && new Date().getMonth() === 11 ? [...w.filter(x => x === "scarf"), "santa"] : w; };
 // Headphones: the band over the head, the cup over the ear, and a note while it nods along.
 const BAND = { cat: [[10, 0], [11, -1], [12, -1], [13, -1], [14, 0], [9, 1], [15, 1]], dog: [[8, 0], [9, -1], [10, -1], [11, -1], [12, -1], [13, 0]], dino: [[7, 0], [8, -1], [9, -1], [10, -1], [11, -1]] }, CUP = { cat: [9, 2], dog: [8, 1], dino: [6, 1] };
 const phones = (pet, pose, second, top) => {
