@@ -90,3 +90,4 @@ dialog{border:0;border-radius:28px;padding:26px 30px 30px;width:min(460px,calc(1
 /* About */
 .about{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px 56px;align-items:center}.about>*{margin:0}.about p{margin-top:14px;max-width:38em;color:var(--soft)}.about .out{display:flex;flex-wrap:wrap;gap:8px 28px}.about .out a{color:var(--ink);font-weight:600}
 @media(max-width:820px){.about{grid-template-columns:1fr}.about img{width:92px;height:92px}}
+@media(max-width:560px){.greeting #download{opacity:0;visibility:hidden}}

@@ -49,4 +49,7 @@ play.onclick = () => { play.hidden = true; film.controls = true; film.focus({ pr
 // Nothing floats over the picture while it plays.
 for (const [event, on] of [["play", true], ["pause", false], ["ended", false]]) film.addEventListener(event, () => document.body.classList.toggle("watching", on));
 film.onended = () => { film.controls = false; play.hidden = false; film.load(); };
+
+/* On a phone the download button would lie on Miyoka's words; it waits until they are out of sight. */
+new IntersectionObserver(([bubble]) => document.body.classList.toggle("greeting", bubble.isIntersecting)).observe($(".bubble"));
 }
