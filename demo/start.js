@@ -25,10 +25,13 @@ setInterval(() => {
   if (t.on) { t.left = Math.max(0, t.left - dt); if (!t.left) D.timerEnds(); }
   if (m.on) { m.at += dt; if (m.at >= D.song()[3]) { D.skip(1); if (D.current === "media" || D.current === "dashboard") D.draw(); } }
   notch.classList.toggle("playing", m.on);
-  const song = m.on ? "song " + m.i : ""; if (song !== heard) { heard = song; if (song) { D.ears(); D.stir("nod", 5); } }
+  const song = m.on ? "song " + m.i : ""; if (song !== heard) { heard = song; D.ears(); if (song) D.stir("nod", 5); }
   const ear = t.on ? D.clock(t.left) : st.watch.on ? D.clock(Math.floor(D.elapsed())) : ""; if (ear !== shown) { shown = ear; D.ears(); }
 }, 200);
 const tell = () => { $("#clock").textContent = new Date().toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); };
 tell(); setInterval(tell, 10000);
+// The look of the page is the Mac's light or dark mode too, and the marks beside a cat need its ink.
+const look = () => { S.dark = MODE.now === "dark"; document.querySelectorAll("canvas[data-pet]").forEach(c => { c.dataset.ink = { light: "#0f3f3c", dark: "#eafaf6", snow: "#17425f" }[MODE.now]; delete c.dataset.key; }); };
+document.addEventListener("look", () => { look(); D.refresh(); }); look();
 D.accent(); D.desk(); D.show("dashboard"); D.ears(); requestAnimationFrame(D.frame);
 }

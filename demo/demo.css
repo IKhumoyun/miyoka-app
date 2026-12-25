@@ -1,5 +1,5 @@
 /* The notch as the app draws it: 1 CSS pixel is 1 point (Theme.swift, NotchTabPlacement.swift). */
-#notch{letter-spacing:-.008em;--ink:#f2f2f0;--dim:#9a9a98;--smoke:#565655;--lift:#0f0f0e;--lift2:#1b1b1a;--hair:#30302f;--sys:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;position:fixed;z-index:20;top:0;left:50%;translate:-50% 0;width:250px;height:32px;background:#000;color:var(--ink);border-radius:0 0 10px 10px;font:500 12px/1.3 var(--sys);transition:width .42s cubic-bezier(.2,1.1,.3,1),height .42s cubic-bezier(.2,1.1,.3,1),border-radius .3s;-webkit-font-smoothing:antialiased}
+#notch{letter-spacing:-.008em;--ink:#f2f2f0;--dim:#9a9a98;--smoke:#565655;--lift:#0f0f0e;--lift2:#1b1b1a;--hair:#30302f;--sys:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;position:fixed;z-index:20;top:0;left:50%;translate:-50% 0;width:min(400px,100vw - 44px);height:32px;background:#000;color:var(--ink);border-radius:0 0 10px 10px;font:500 12px/1.3 var(--sys);transition:width .42s cubic-bezier(.2,1.1,.3,1),height .42s cubic-bezier(.2,1.1,.3,1),border-radius .3s;-webkit-font-smoothing:antialiased}
 #notch.open{width:var(--w);height:var(--h);border-radius:0 0 28px 28px;filter:drop-shadow(0 10px 18px #0004)}
 #notch::before,#notch::after{content:"";position:absolute;top:0;width:14px;height:14px;background:radial-gradient(circle at 0 100%,transparent 13.5px,#000 14px);left:-14px}#notch::after{left:auto;right:-14px;scale:-1 1}
 #notch.open.glass{background:rgb(12 12 14/var(--alpha));backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);filter:none;box-shadow:inset 0 0 0 .5px #ffffff30}#notch.open.glass::before,#notch.open.glass::after{opacity:var(--alpha)}
@@ -8,6 +8,11 @@
 #notch h3,#notch h4,#notch h5,#notch h6,#notch p,#notch dl,#notch dd{margin:0;font-family:var(--sys);letter-spacing:0;text-wrap:nowrap}#notch h3{font-size:21px;font-weight:700}#notch h4{font-size:14px;font-weight:600}
 #notch b,#notch strong{font-weight:620}#notch small,.cap{font-size:11px;font-weight:500;color:var(--dim)}.dim{color:var(--dim);font-weight:400}.ic{flex:none;display:block}
 #ears{position:absolute;inset:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:0 8px!important;transition:opacity .2s}.open #ears{opacity:0;pointer-events:none}#ears b{font-size:13px;font-variant-numeric:tabular-nums;color:#ff9f2e}
+#walk{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;transition:translate .28s cubic-bezier(.2,1.3,.4,1) .12s,opacity .2s .12s}#walk .cat{position:absolute;left:0;bottom:3px;width:22.4px;height:23.8px}#walk i,#walk b{position:absolute;left:0}#walk .ball{bottom:3px;width:7px;height:7px;margin-left:-3px;border-radius:50%;background:linear-gradient(90deg,#ff375f 45%,#ff8fa5 45% 60%,#ff375f 60%)}#walk .fly{top:0;width:4px;height:4px;border-radius:50%;box-shadow:0 0 6px 1px #fff8}#walk b{top:1px;font-size:9px;color:#ff5f7a}
+/* The camera of a real notch: nothing shows there, so the pet passes behind it. */
+#walk s{position:absolute;inset:0 auto 0 50%;width:140px;margin-left:-70px;background:#000}#walk s::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-5px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#5d7396 0 12%,#1c2a44 32%,#0a0f1a 62%);box-shadow:0 0 0 1.5px #15171c}
+/* It ducks out of sight as the pointer comes. */
+@media(hover:hover){#notch:hover #walk{translate:0 26px;opacity:0;transition:translate .13s ease-in,opacity .13s}}
 .lf{display:flex;align-items:center;gap:7px}.foot .cap .cat{vertical-align:-6px;margin-right:9px}.mt .cat{display:inline-block;margin-bottom:-8px}.petw{display:flex;align-items:flex-end;gap:8px;margin-bottom:7px}.ze #zc{transform-origin:bottom}.ze p+.cat{margin-top:12px!important}
 .art{width:19px;height:19px;border-radius:5px;background:var(--song)}.bars{display:flex;gap:2px;align-items:center;height:15px}.bars i{width:2.5px;height:100%;border-radius:2px;background:var(--tint);scale:1 .25}.playing .bars i{animation:bar .9s ease-in-out infinite alternate}.bars i:nth-child(2){animation-delay:-.5s!important}.bars i:nth-child(3){animation-delay:-.25s!important}.bars i:nth-child(4){animation-delay:-.7s!important}@keyframes bar{from{scale:1 .25}to{scale:1 1}}
 #inside{position:absolute;inset:0;padding:0 16px 15px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .12s,visibility .12s;border-radius:inherit}.open #inside{opacity:1;visibility:visible;transition:opacity .28s .12s}
@@ -97,7 +102,7 @@
 .has-settings #download{left:auto;right:24px;translate:none;transform:none}
 
 /* Night, for the visitor who chooses dark mode */
-.hero .scene{transition:filter .5s}.night .hero .scene{filter:brightness(.36) saturate(1.1) hue-rotate(18deg)}.night .hero h1,.night .hero nav,.night #desk .file{color:#eafaf6!important}.night .hero nav{background:#0003}
+
 @media(min-width:1081px){.with-settings #desk{z-index:17}}
 
 @media(max-width:719px){

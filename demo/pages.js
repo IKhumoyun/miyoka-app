@@ -119,7 +119,7 @@ D.page("clipboard", { h: 314, draw(p) {
 const DESC = { mode: () => [S.dark ? "sun" : "moon", `Switch to ${S.dark ? "light" : "dark"} mode`], mic: () => ["mic", st.micOff ? "Unmute microphone" : "Mute microphone"], hidden: () => ["eye", st.hiddenShown ? "Hide hidden files" : "Show hidden files", "The Finder restarts to apply it"], desk: () => ["dock", st.deskHidden ? "Show desktop icons" : "Hide desktop icons", "The Finder restarts to apply it"] };
 const cover2 = (kind, text) => { const el = $("#cover"); el.className = kind; el.innerHTML = text; el.hidden = false; const back = () => { el.hidden = true; el.innerHTML = ""; removeEventListener("keydown", back, true); }; el.onclick = back; setTimeout(() => addEventListener("keydown", back, true), 50); };
 D.act = id => {
-  if (id === "mode") S.dark = !S.dark; if (id === "light") st.light = !st.light; if (id === "mic") { st.micOff = !st.micOff; D.toast(st.micOff ? "Microphone muted" : "Microphone on"); }
+  if (id === "mode") MODE.set(S.dark ? "light" : "dark"); if (id === "light") st.light = !st.light; if (id === "mic") { st.micOff = !st.micOff; D.toast(st.micOff ? "Microphone muted" : "Microphone on"); }
   if (id === "coffee") st.coffee = !st.coffee; if (id === "hidden") { st.hiddenShown = !st.hiddenShown; D.desk(); } if (id === "desk") { st.deskHidden = !st.deskHidden; D.desk(); }
   if (id === "trash") D.toast("The Trash is empty"); if (id === "eject") D.toast("Backup and SD Card ejected");
   if (id === "lock") cover2("lk", `<div class="n1">${D.time(new Date())}</div><p>Click to unlock</p>`); if (id === "off") cover2("bk", "<p>Click to wake</p>"); if (id === "saver") cover2("sv", '<canvas class="cat" data-pose="run"></canvas>');
