@@ -3,13 +3,13 @@
   <channel>
     <title>Miyoka</title>
     <item>
-      <title>1.3.0</title>
-      <pubDate>Fri, 25 Dec 2026 11:51:01 -0000</pubDate>
-      <sparkle:version>29</sparkle:version>
-      <sparkle:shortVersionString>1.3.0</sparkle:shortVersionString>
+      <title>1.4.0</title>
+      <pubDate>Fri, 25 Dec 2026 15:56:53 -0000</pubDate>
+      <sparkle:version>31</sparkle:version>
+      <sparkle:shortVersionString>1.4.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<ul><li><b>A warmer welcome.</b> Miyoka greets you on the first launch and offers a short tour of the notch. Skip it, or stop it at any time.</li><li><b>Make it yours, or don't.</b> Choose your name, pet, currency, weather, tabs and a few extras at the start. If you skip this, Miyoka uses your Mac's name, region and time zone.</li><li><b>No surprise questions.</b> In the welcome, options that need a permission say so, and Miyoka explains why before macOS asks. For new people, the bars beside the notch follow the sound of the music only if you choose that. See the welcome again with Show Welcome… in Settings → General.</li></ul>]]></description>
-      <enclosure url="https://github.com/IKhumoyun/miyoka-app/raw/v1.3.0/Miyoka-1.3.0.dmg" type="application/octet-stream" sparkle:edSignature="cqLLYPW2WUX5MBoVYQFdNzlwJ2hvVMTuWVRv2dM1mZrz8VGQDz22MbumGNbLg48Z7VI/g/ThaWzZQQzLuQ6FBg==" length="11035780"/>
+      <description><![CDATA[<ul><li><b>What's new, in the app.</b> Settings → What's New lists every version and what it brought. The note after an update opens it. The website has the list too.</li><li><b>Send feedback.</b> Settings → Send Feedback, also in the menu bar menu: tell what is broken, suggest an idea or just say hi. Miyoka copies your message and opens the author's Telegram channel, or a new post on GitHub. You see everything that goes along, and you post it yourself.</li><li><b>If Miyoka falls over,</b> the notch says so at the next start and offers to tell the author. You can read the report first. It is never sent by itself.</li><li><b>About.</b> A page in Settings about Miyoka, its author and the work it builds on. The website has one too.</li><li><b>Help with the first launch.</b> If macOS won't open Miyoka, the website and GitHub show what to do, step by step.</li></ul>]]></description>
+      <enclosure url="https://github.com/IKhumoyun/miyoka-app/raw/v1.4.0/Miyoka-1.4.0.dmg" type="application/octet-stream" sparkle:edSignature="Bk7X7E4KUmju4tl/iihvzXuf/nCG/m+pt5HI2Mjk9hQmfg5sdpJ/VYo5YV+XdhtvGZdbcKykyuONAvFHbuG0BQ==" length="11184601"/>
     </item>
   </channel>
 </rss>
