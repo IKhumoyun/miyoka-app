@@ -29,7 +29,7 @@
 <header class="hero">
   <nav aria-label="Page">
     <a class="brand" href="#top"><img src="icon.svg" alt="" width="19" height="19">Miyoka</a>
-    <span class="links"><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#questions">Help</a></span>
+    <span class="links"><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#questions">Help</a><a href="#about">About</a></span>
     <time id="clock"></time>
   </nav>
 
@@ -105,23 +105,32 @@
     <div class="columns">
       <div><h3>Kept only on your Mac</h3><p>Files on the shelf, notes, to-dos, clipboard history, screen time, scripts and photos. There is no account and no server of ours.</p></div>
       <div><h3>Off until you say so</h3><p>Clipboard history, screen time, weather and Claude Code start switched off. The camera runs only while the mirror is open.</p></div>
-      <div><h3>What uses the internet</h3><p>Weather asks Open-Meteo about your city. Currency gets rates from Frankfurter; your amounts are never sent. Spotify likes work only if you connect Spotify. To find new versions, Miyoka asks GitHub; you can switch that off.</p></div>
+      <div><h3>What uses the internet</h3><p>Weather asks Open-Meteo about your city. Currency gets rates from Frankfurter; your amounts are never sent. Spotify likes work only if you connect Spotify. To find new versions, Miyoka asks GitHub; you can switch that off. Miyoka sends no feedback or crash reports: it copies your message, and you post it on Telegram or GitHub yourself.</p></div>
     </div>
   </section>
 
   <section id="questions" class="band ask">
     <h2>Before you install</h2>
     <div>
-      <details open><summary>My Mac says it can’t open Miyoka. What now?</summary><p>Miyoka is not registered with Apple yet, so macOS stops it the first time. Open <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. You do this once.</p></details>
+      <details open><summary>My Mac says it can’t open Miyoka. What now?</summary><p>Miyoka is not registered with Apple yet, so macOS stops it the first time. Open <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. You do this once. <a href="open.html">See each step with pictures.</a></p></details>
       <details><summary>Which Macs does it work on?</summary><p>Any Mac with macOS 14 Sonoma or later, Apple silicon or Intel. It is made for MacBooks with a notch.</p></details>
       <details><summary>Will it drain my battery?</summary><p>It is built not to. Stats, screen lists and the camera work only while their page is open, and animations rest when the display sleeps.</p></details>
       <details><summary>It has too much. Can I make it smaller?</summary><p>Yes. New installs begin with a handful of pages. Turn others on in Settings → Tabs, drag them into your order, or put the rare ones behind one Tools icon.</p></details>
-      <details><summary>How do I get a new version?</summary><p>Miyoka updates itself. It looks for a new version every few hours and installs it when you quit or leave the Mac idle. You can check yourself, or switch this off, in Settings → General.</p></details>
+      <details><summary>How do I get a new version?</summary><p>Miyoka updates itself. It looks for a new version every few hours and installs it when you quit or leave the Mac idle. You can check yourself, or switch this off, in Settings → General. <a href="changes.html">See what each version brought.</a></p></details>
+      <details><summary>I found a bug, or I have an idea. Where do I tell you?</summary><p>In Miyoka, open Settings → Send Feedback. It copies your message and opens the <a href="https://t.me/khumoyun_codes">author’s Telegram channel</a>. If you prefer GitHub, <a href="https://github.com/IKhumoyun/miyoka-app/issues">post it there</a>.</p></details>
     </div>
+  </section>
+
+  <section id="about" class="band about">
+    <img src="icon.svg" alt="" width="132" height="132" loading="lazy">
+    <div><h2>About Miyoka</h2>
+      <p>Miyoka is a pixel cat, and the app she lives in: a home for small tools in the notch of your MacBook. Khumoyun Inoyatov designs and builds it, and shares it for free.</p>
+      <p>On Telegram, Khumoyun writes in Uzbek about programming and a developer’s life.</p>
+      <p class="out"><a href="https://t.me/khumoyun_codes">Telegram: khumoyun_codes</a><a href="https://github.com/IKhumoyun">GitHub: IKhumoyun</a></p></div>
   </section>
 </main>
 
-<footer class="band"><p><b>Miyoka</b> <span id="version"></span></p><p>© 2026 Khumoyun Inoyatov. Free to use, at home and at work.</p><p>Media detection uses mediaremote-adapter (BSD-3-Clause). Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>. The notch above is a copy of the app made for this page: its songs, apps and figures are made up, and what you type stays in your browser. Mac and MacBook are trademarks of Apple Inc.</p></footer>
+<footer class="band"><p><b>Miyoka</b> <span id="version"></span> · <a href="changes.html">What’s new</a></p><p>© 2026 Khumoyun Inoyatov. Free to use, at home and at work.</p><p>Media detection uses mediaremote-adapter (BSD-3-Clause). Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>. The notch above is a copy of the app made for this page: its songs, apps and figures are made up, and what you type stays in your browser. Mac and MacBook are trademarks of Apple Inc.</p></footer>
 
 <div id="cover" hidden></div>
 <div id="toast" role="status"></div>
@@ -138,11 +147,12 @@
     <button id="later">Not now, just download</button></div>
   <div id="link-step" hidden><h2 id="thanks">Here is your download</h2>
     <a id="file" class="main" download>Download Miyoka</a>
-    <ol><li>Open the file and drag Miyoka into Applications.</li><li>Open Miyoka. macOS will stop it the first time.</li><li>In System Settings → Privacy &amp; Security, click <b>Open Anyway</b>.</li></ol></div>
+    <ol><li>Open the file and drag Miyoka into Applications.</li><li>Open Miyoka. macOS will stop it the first time.</li><li>In System Settings → Privacy &amp; Security, click <b>Open Anyway</b>.</li></ol><p class="stuck"><a href="open.html" target="_blank" rel="noopener">Show me these steps with pictures</a></p></div>
 </dialog>
 
 <script src="features.js"></script>
 <script src="release.js"></script>
+<script src="changes.js"></script>
 <script src="config.js"></script>
 <script src="site.js"></script>
 <script src="demo/icons.js"></script>

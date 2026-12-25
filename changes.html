@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What’s new in Miyoka</title>
+<meta name="description" content="Every version of Miyoka and what it brought.">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band news-top">
+  <a class="brand" href="index.html"><img src="icon.svg" alt="" width="28" height="28">Miyoka</a>
+  <h1>What’s new</h1>
+  <p>Every version and what it brought, the newest first. Miyoka updates itself, so you may have it already.</p>
+</header>
+<main id="news" class="band"></main>
+<footer class="band"><p><a href="index.html">Back to Miyoka</a></p><p>© 2026 Khumoyun Inoyatov. Free to use, at home and at work.</p></footer>
+<script src="changes.js"></script>
+<script>
+const news = document.querySelector("#news"), add = (to, tag, text) => { const el = document.createElement(tag); if (text) el.textContent = text; to.append(el); return el; };
+for (const { version, date, changes } of window.CHANGES) {
+  const section = add(news, "section"), head = add(section, "div"), list = add(section, "ul");
+  section.id = "v" + version; add(head, "h2", version); add(head, "p", date);
+  // "**Bold.** The rest", the only Markdown the changelog uses.
+  for (const change of changes) { const li = add(list, "li"); change.split("**").forEach((part, i) => { if (i % 2) add(li, "b", part); else li.append(part); }); }
+}
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+</script>
+</body>
+</html>

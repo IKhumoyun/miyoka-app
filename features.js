@@ -36,5 +36,5 @@ window.FEATURES = [
   { name: "The notch itself", about: "It fits the way you work.", items: [
     "A tour with Miyoka on the first launch, if you want one", "Says why before macOS asks for a permission", 
     "Opens on hover, click, swipe or a shortcut", "Pages at the top, below or on the left", "Reorder pages, or hide them", "Swipe between pages with two fingers", "Pin it open", "Glass background with a transparency slider", "Works on every display",
-    "Banner when you plug in or run low", "Banner when AirPods connect", "Reminder before a meeting, with a Join button", "Volume and brightness in the notch", "Lock the keyboard to clean it", "Updates itself, unless you switch that off", "Reads well with VoiceOver"] },
+    "Banner when you plug in or run low", "Banner when AirPods connect", "Reminder before a meeting, with a Join button", "Volume and brightness in the notch", "Lock the keyboard to clean it", "Updates itself, unless you switch that off", "A list of what each version brought", "Send feedback or an idea on Telegram or GitHub", "A crash report you can read and pass on, never sent by itself", "Reads well with VoiceOver"] },
 ];
