@@ -1,6 +1,14 @@
 // Made by scripts/changelog.py from docs/CHANGELOG.md. Change that file, not this one.
 window.CHANGES = [
  {
+  "version": "1.8.1",
+  "date": "26 December 2026",
+  "changes": [
+   "**Opening again after an update.** If the old copy is still closing when the new one starts, the new one now waits for it instead of giving up.",
+   "**Tab names stay whole.** The name under the first tab was cut off by the edge of the notch."
+  ]
+ },
+ {
   "version": "1.8.0",
   "date": "26 December 2026",
   "changes": [
