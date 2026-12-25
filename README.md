@@ -7,7 +7,7 @@
 **Your MacBook’s notch, put to work.**<br>
 A shelf for files, music controls, timers, notes, a teleprompter, many small tools and a pixel cat, one hover away.
 
-### [Download Miyoka 1.6.0](https://github.com/IKhumoyun/miyoka-app/raw/v1.6.0/Miyoka-1.6.0.dmg)
+### [Download Miyoka 1.7.0](https://github.com/IKhumoyun/miyoka-app/raw/v1.7.0/Miyoka-1.7.0.dmg)
 
 Free, for macOS 14 or later, on Apple silicon and Intel
 
@@ -37,7 +37,7 @@ Files, music, a timer, a teleprompter and a cat who wants to play. There is musi
 </tr>
 </table>
 
-## All 129 features
+## All 132 features
 
 Click a line to see what is in it.
 
@@ -225,7 +225,10 @@ Click a line to see what is in it.
 - A cat, a dog or a dino with a name
 - Food, mood and energy
 - Everywhere, only in its own tab, or off
-- Sits beside the camera, nods to a new song and dozes when you are away
+- Sleeps beside the camera until something happens
+- Puts on headphones and nods along to your music
+- Walks back and forth in the closed notch as often as you like, chases a ball and hunts a firefly
+- Lightning strikes it when the charger comes, a bulb goes dark when it leaves
 - Brings you the banners: a meeting, a to-do, a low battery
 - Waits on empty pages
 - Treats for games, focus sessions, to-dos, Zen and typing
@@ -277,7 +280,7 @@ Click a line to see what is in it.
 
 ## Install
 
-1. [Download Miyoka](https://github.com/IKhumoyun/miyoka-app/raw/v1.6.0/Miyoka-1.6.0.dmg), open the file and drag Miyoka into Applications.
+1. [Download Miyoka](https://github.com/IKhumoyun/miyoka-app/raw/v1.7.0/Miyoka-1.7.0.dmg), open the file and drag Miyoka into Applications.
 2. Open Miyoka. macOS stops it the first time.
 3. In System Settings → Privacy & Security, click **Open Anyway**. [Every step is below.](#if-your-mac-wont-open-miyoka)
 
@@ -314,17 +317,12 @@ Do this only for a copy you downloaded from [github.com/IKhumoyun/miyoka-app](ht
 <details><summary><b>How do I get a new version?</b></summary><p>Miyoka updates itself. It looks for a new version every few hours and installs it when you quit or leave the Mac idle. You can check yourself, or switch this off, in Settings → General. <a href="https://ikhumoyun.github.io/miyoka-app/changes.html">See what each version brought.</a></p></details>
 <details><summary><b>I found a bug, or I have an idea. Where do I tell you?</b></summary><p>In Miyoka, open Settings → Send Feedback. It copies your message and opens the <a href="https://t.me/khumoyun_codes">author’s Telegram channel</a>. If you prefer GitHub, <a href="https://github.com/IKhumoyun/miyoka-app/issues">post it there</a>.</p></details>
 
-## New in 1.6.0
+## New in 1.7.0
 
-- **Your pet, all over the notch.** It runs in with the banners: jumps for a meeting or a to-do, comes along with the charger and nods off at a low battery. It waits on empty pages, runs while you practise typing, breathes with you in Zen and pants when the processor is busy.
-- **Beside the camera.** While the notch is closed your pet sits next to it, nods to a new song, gets ready to catch a file and dozes when you are away. It moves only for a moment, so it is easy on the battery, and it stays out of full screen apps.
-- **As much pet as you like.** Settings → Pet: Everywhere, Only in its own tab, or Off. The place beside the camera has a switch of its own.
-- **Real work earns treats.** To-dos you tick off, a Zen session and a new typing best now feed your pet, as focus sessions and games already do.
-- **Clothes.** A scarf after 7 days together, a cap after 30, and a crown for a best score in every game. In December and on its birthday it dresses up by itself, unless you switch that off.
-- **A pet widget for the Dashboard,** with how your pet feels and a button to feed it.
-- **2048 moves like the original.** Equal tiles slide together and the new one pops out of them, points float up from the score, and the last move can be seen before the game ends.
-- **Jump gets harder.** It keeps getting faster for as long as you last, and flying monsters come at you: hold ↓ to duck under them, or press it in the air to drop.
-- **Blocks looks the part.** A framed well with a grid, blocks with lit edges, boxes for the score, lines, level and next piece, an outline where a piece will land, and full rows that go out from the middle.
+- **Your pet sleeps when nothing happens.** Beside the camera it lies down and wakes for a new file, a visit or a walk.
+- **Walks.** Every 5 minutes the closed notch opens a little on both sides, and your pet walks back and forth twice, passing behind the camera. Then it plays a little: a ball, a firefly, a dash. Settings → Pet sets how often, how many times, and whether it plays. It stays in bed in Low Power Mode, while a timer is beside the camera, and where your menus leave no room.
+- **Headphones for music.** While something plays, your pet puts on headphones and nods along, in the notch and in its own tab.
+- **Lightning with the charger.** Plug it in and lightning strikes your pet, which shakes it off. Unplug it, and a bulb flickers and goes dark.
 
 [Every version](CHANGELOG.md)
 
