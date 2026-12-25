@@ -1,5 +1,13 @@
 # What’s new in Miyoka
 
+## 1.10.0 · 26 December 2026
+
+- **Ten themes.** Snowy, Synthwave, Aurora, Sakura, Deep Sea, Space, Fireflies, Terminal, Desert Dusk and Paper, the light one. Each has its own colors and a picture that moves slowly behind every page: snow falls, petals drift, a caravan crosses the dunes. Pick one from the small previews in Settings → General. The closed notch and the row beside the camera stay black, and black is still the look you start with.
+- **A scarf for the snow.** In Snowy your pet wears one.
+- **Your look, from the first minute.** The welcome lets you pick a theme and shows it in the notch at once. Black is chosen until you do.
+- **What a theme costs.** A moving picture uses a little more battery while the notch is open, and nothing extra while it is closed. The welcome says so before you choose. It holds still with Reduce Motion and in Low Power Mode.
+- **Help in the download.** The window that opens with the download shows how to allow Miyoka the first time, with a file that says more.
+
 ## 1.9.0 · 26 December 2026
 
 - **Miyoka opens again.** If a timer was running, paused or finished when Miyoka closed or updated, it crashed at every start after that. If yours no longer opens, download it once more from the website; your notes and settings are still there.

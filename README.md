@@ -7,7 +7,7 @@
 **Your MacBook’s notch, put to work.**<br>
 A shelf for files, music controls, timers, notes, a teleprompter, many small tools and a pixel cat, one hover away.
 
-### [Download Miyoka 1.9.0](https://github.com/IKhumoyun/miyoka-app/raw/v1.9.0/Miyoka-1.9.0.dmg)
+### [Download Miyoka 1.10.0](https://github.com/IKhumoyun/miyoka-app/raw/v1.10.0/Miyoka-1.10.0.dmg)
 
 Free, for macOS 14 or later, on Apple silicon and Intel
 
@@ -16,7 +16,7 @@ Free, for macOS 14 or later, on Apple silicon and Intel
 <a href="https://ikhumoyun.github.io/miyoka-app/miyoka.mp4"><img src="images/film.webp" width="800" alt="Play the film: the notch of a MacBook, open on the Dashboard"></a>
 
 **[▶ A day with Miyoka](https://ikhumoyun.github.io/miyoka-app/miyoka.mp4)**<br>
-Files, music with lyrics, a timer, a teleprompter, and a cat who joins in with all of it. There is music too, so mind your volume.
+Files, music with lyrics, a timer, a teleprompter, ten themes, and a cat who joins in with all of it. There is music too, so mind your volume.
 
 </div>
 
@@ -37,7 +37,7 @@ Files, music with lyrics, a timer, a teleprompter, and a cat who joins in with a
 </tr>
 </table>
 
-## All 135 features
+## All 139 features
 
 Click a line to see what is in it.
 
@@ -237,6 +237,7 @@ Click a line to see what is in it.
 - Treats for games, focus sessions, to-dos, Zen and typing
 - Earns a scarf, a cap and a crown
 - Dresses up for December and its birthday
+- A scarf when the notch turns snowy
 - Jump, faster and faster, with monsters to duck under
 - 2048
 - Blocks
@@ -260,12 +261,15 @@ Click a line to see what is in it.
 <details><summary><b>The notch itself</b> · It fits the way you work.</summary>
 
 - A tour with Miyoka on the first launch, if you want one
+- Pick your look in the welcome, and hear what it costs the battery
 - Says why before macOS asks for a permission
 - Opens on hover, click, swipe or a shortcut
 - Pages at the top, below or on the left
 - Reorder pages, or hide them
 - Swipe between pages with two fingers
 - Pin it open
+- Ten themes with moving pictures, from falling snow to a neon grid
+- A light one on paper
 - Glass background with a transparency slider
 - Works on every display
 - Banner when you plug in or run low
@@ -283,7 +287,7 @@ Click a line to see what is in it.
 
 ## Install
 
-1. [Download Miyoka](https://github.com/IKhumoyun/miyoka-app/raw/v1.9.0/Miyoka-1.9.0.dmg), open the file and drag Miyoka into Applications.
+1. [Download Miyoka](https://github.com/IKhumoyun/miyoka-app/raw/v1.10.0/Miyoka-1.10.0.dmg), open the file and drag Miyoka into Applications.
 2. Open Miyoka. macOS stops it the first time.
 3. In System Settings → Privacy & Security, click **Open Anyway**. [Every step is below.](#if-your-mac-wont-open-miyoka)
 
@@ -322,11 +326,13 @@ Do this only for a copy you downloaded from [github.com/IKhumoyun/miyoka-app](ht
 <details><summary><b>How do I get a new version?</b></summary><p>Miyoka updates itself. It looks for a new version every few hours and installs it when you quit or leave the Mac idle. You can check yourself, or switch this off, in Settings → General. <a href="https://ikhumoyun.github.io/miyoka-app/changes.html">See what each version brought.</a></p></details>
 <details><summary><b>I found a bug, or I have an idea. Where do I tell you?</b></summary><p>In Miyoka, open Settings → Send Feedback. It copies your message and opens the <a href="https://t.me/khumoyun_codes">author’s Telegram channel</a>. If you prefer GitHub, <a href="https://github.com/IKhumoyun/miyoka-app/issues">post it there</a>.</p></details>
 
-## New in 1.9.0
+## New in 1.10.0
 
-- **Miyoka opens again.** If a timer was running, paused or finished when Miyoka closed or updated, it crashed at every start after that. If yours no longer opens, download it once more from the website; your notes and settings are still there.
-- **Your pet reminds you of your dates.** The day before and on the day, in the morning, it brings each date from Countdown to the notch. Each date can leave out either, and Settings → Countdown turns them all off.
-- **A missed timer comes back.** If you miss the end of a focus session, a break or a timer, the message returns every 5 minutes without a sound until you answer it, for up to an hour. It waits while you are away. Settings → Timer sets how often, or never.
+- **Ten themes.** Snowy, Synthwave, Aurora, Sakura, Deep Sea, Space, Fireflies, Terminal, Desert Dusk and Paper, the light one. Each has its own colors and a picture that moves slowly behind every page: snow falls, petals drift, a caravan crosses the dunes. Pick one from the small previews in Settings → General. The closed notch and the row beside the camera stay black, and black is still the look you start with.
+- **A scarf for the snow.** In Snowy your pet wears one.
+- **Your look, from the first minute.** The welcome lets you pick a theme and shows it in the notch at once. Black is chosen until you do.
+- **What a theme costs.** A moving picture uses a little more battery while the notch is open, and nothing extra while it is closed. The welcome says so before you choose. It holds still with Reduce Motion and in Low Power Mode.
+- **Help in the download.** The window that opens with the download shows how to allow Miyoka the first time, with a file that says more.
 
 [Every version](CHANGELOG.md)
 

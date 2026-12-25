@@ -3,13 +3,13 @@
   <channel>
     <title>Miyoka</title>
     <item>
-      <title>1.9.0</title>
-      <pubDate>Fri, 25 Dec 2026 22:24:46 -0000</pubDate>
-      <sparkle:version>40</sparkle:version>
-      <sparkle:shortVersionString>1.9.0</sparkle:shortVersionString>
+      <title>1.10.0</title>
+      <pubDate>Fri, 25 Dec 2026 23:46:29 -0000</pubDate>
+      <sparkle:version>41</sparkle:version>
+      <sparkle:shortVersionString>1.10.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<ul><li><b>Miyoka opens again.</b> If a timer was running, paused or finished when Miyoka closed or updated, it crashed at every start after that. If yours no longer opens, download it once more from the website; your notes and settings are still there.</li><li><b>Your pet reminds you of your dates.</b> The day before and on the day, in the morning, it brings each date from Countdown to the notch. Each date can leave out either, and Settings → Countdown turns them all off.</li><li><b>A missed timer comes back.</b> If you miss the end of a focus session, a break or a timer, the message returns every 5 minutes without a sound until you answer it, for up to an hour. It waits while you are away. Settings → Timer sets how often, or never.</li></ul>]]></description>
-      <enclosure url="https://github.com/IKhumoyun/miyoka-app/raw/v1.9.0/Miyoka-1.9.0.dmg" type="application/octet-stream" sparkle:edSignature="TKyTr8/DgNG4leGncvcmfuyjXUP52cSByHSvb5YTt8jjmP7BrvIBNX8OphRO7VQOyce0saKQiZhCIqKv/QeECQ==" length="11688182"/>
+      <description><![CDATA[<ul><li><b>Ten themes.</b> Snowy, Synthwave, Aurora, Sakura, Deep Sea, Space, Fireflies, Terminal, Desert Dusk and Paper, the light one. Each has its own colors and a picture that moves slowly behind every page: snow falls, petals drift, a caravan crosses the dunes. Pick one from the small previews in Settings → General. The closed notch and the row beside the camera stay black, and black is still the look you start with.</li><li><b>A scarf for the snow.</b> In Snowy your pet wears one.</li><li><b>Your look, from the first minute.</b> The welcome lets you pick a theme and shows it in the notch at once. Black is chosen until you do.</li><li><b>What a theme costs.</b> A moving picture uses a little more battery while the notch is open, and nothing extra while it is closed. The welcome says so before you choose. It holds still with Reduce Motion and in Low Power Mode.</li><li><b>Help in the download.</b> The window that opens with the download shows how to allow Miyoka the first time, with a file that says more.</li></ul>]]></description>
+      <enclosure url="https://github.com/IKhumoyun/miyoka-app/raw/v1.10.0/Miyoka-1.10.0.dmg" type="application/octet-stream" sparkle:edSignature="+266TqyMF2slskBfh6GIZrt2gmZfi8Ovs4BofAkRKJWR5zxTEKLKX9DSrwIBkc2VC2rO8OaN3jFO/z+MM2g4AA==" length="11996718"/>
     </item>
   </channel>
 </rss>
