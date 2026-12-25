@@ -1,6 +1,13 @@
 // Made by scripts/changelog.py from docs/CHANGELOG.md. Change that file, not this one.
 window.CHANGES = [
  {
+  "version": "1.8.0",
+  "date": "26 December 2026",
+  "changes": [
+   "**Lyrics.** Press the speech bubble in the player and read along: the line being sung lights up, and a click on a line goes there. Songs nobody has timed show their words to scroll. The lyrics come from LRCLIB, a free library, which receives the title, artist and length of the song only while the lyrics are open. Off until you turn them on."
+  ]
+ },
+ {
   "version": "1.7.0",
   "date": "26 December 2026",
   "changes": [

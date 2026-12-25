@@ -89,17 +89,26 @@ D.page("shelf", { phone: 40, draw(p) {
     else D.toast(k === "air" ? "Opens AirDrop on your Mac" : "Opens the Share menu on your Mac"); });
 } });
 
-/* Media */
-D.page("media", { phone: 40, draw(p) {
+/* Media. The songs are made up, and so are their words: one line every six seconds. */
+const WORDS = [
+  ["Morning light on the kitchen floor", "Somebody hums by the open door", "Coffee is warm and the street is slow", "Nowhere to be and nowhere to go", "", "Hold on, hold on, the day is new", "I saved the sunny side for you"],
+  ["We folded the news into paper boats", "Set them down where the harbour floats", "Every wish has a tiny sail", "Every wind has a tale to tell", "", "Drift away, drift away", "Come back to me another day"],
+  ["Platform four and the lights are low", "One more song and it’s time to go", "City sleeps with its windows on", "Half the night is already gone", "", "Last train home, last train home", "Humming a tune so I’m not alone"],
+];
+const wordAt = () => Math.floor(st.music.at / 6);
+const lyrics = () => !S.lyrics ? `<div class="ly lq"><p>Get lyrics from LRCLIB.net? It receives the title, artist and length of a song while its lyrics are open.</p>${btn("lyrics", "Turn On")}</div>` :
+  `<div class="ly"><div>${Array.from({ length: Math.ceil(D.song()[3] / 6) }, (_, i) => `<button data-l="${i}">${WORDS[st.music.i][i % 7] || "♪"}</button>`).join("")}</div></div>`;
+D.page("media", { phone: 40, h: () => S.lyricsOpen ? D.TALL : D.STANDARD, draw(p) {
   const m = st.music, [t, a, al, len] = D.song();
   p.innerHTML = `<div class="wash"></div><div class="pl"><div class="top">${cover(72)}<div class="who"><h4>${t}</h4><p><b>${a}</b> <span>${al}</span></p></div><div class="src"><span class="bars"><i></i><i></i><i></i><i></i></span><small>Music</small></div></div>
-    <div class="seek"><span id="now"></span>${slide("seek", m.at, "Position", 0, len)}<span id="rest"></span></div>
-    <div class="ks"><span></span><div><button class="i" data-t="star" aria-label="Favorite">${icon(m.star ? "starFill" : "star", 14)}</button><button class="i" data-t="shuffle" aria-pressed="${m.shuffle}" aria-label="Shuffle">${icon("shuffle", 14)}</button><button data-m="-1" aria-label="Previous">${icon("back", 21)}</button><button data-m="0" id="play" aria-label="Play or pause">${icon(m.on ? "pause" : "play", 20)}</button><button data-m="1" aria-label="Next">${icon("fwd", 21)}</button><button class="i" data-t="repeat" aria-pressed="${m.repeat}" aria-label="Repeat">${icon("repeat", 14)}</button></div><div class="vo"><button class="i" data-t="out" aria-label="Choose the speakers">${icon("hifi", 13)}</button>${icon("sound", 14)}${slide("vol", m.vol, "Volume")}</div></div></div>`;
+    <div class="seek"><span id="now"></span>${slide("seek", m.at, "Position", 0, len)}<span id="rest"></span></div>${S.lyricsOpen ? lyrics() : ""}
+    <div class="ks"><span class="lb"><button class="i" data-t="words" aria-pressed="${S.lyricsOpen}" aria-label="Lyrics">${icon("speech", 14)}</button></span><div><button class="i" data-t="star" aria-label="Favorite">${icon(m.star ? "starFill" : "star", 14)}</button><button class="i" data-t="shuffle" aria-pressed="${m.shuffle}" aria-label="Shuffle">${icon("shuffle", 14)}</button><button data-m="-1" aria-label="Previous">${icon("back", 21)}</button><button data-m="0" id="pp" aria-label="Play or pause">${icon(m.on ? "pause" : "play", 20)}</button><button data-m="1" aria-label="Next">${icon("fwd", 21)}</button><button class="i" data-t="repeat" aria-pressed="${m.repeat}" aria-label="Repeat">${icon("repeat", 14)}</button></div><div class="vo"><button class="i" data-t="out" aria-label="Choose the speakers">${icon("hifi", 13)}</button>${icon("sound", 14)}${slide("vol", m.vol, "Volume")}</div></div></div>`;
   on(p, "[data-m]", b => { +b.dataset.m ? D.skip(+b.dataset.m) : m.on = !m.on; D.ears(); D.draw(); });
-  on(p, "[data-t]", b => { const k = b.dataset.t; if (k === "out") D.visit("sound"); else { m[k] = !m[k]; D.draw(); } });
+  on(p, "[data-t]", b => { const k = b.dataset.t; if (k === "out") D.visit("sound"); else if (k === "words") { S.lyricsOpen = !S.lyricsOpen; D.fit(); D.draw(); } else { m[k] = !m[k]; D.draw(); } });
+  on(p, "[data-b=lyrics]", () => { S.lyrics = true; D.draw(); }); on(p, "[data-l]", b => { m.at = +b.dataset.l * 6; });
   on(p, "[data-r]", r => { if (r.dataset.r === "seek") m.at = +r.value; else m.vol = +r.value; }, "input");
-}, tick() { const len = D.song()[3], r = $("[data-r=seek]"); r.value = st.music.at; r.style.setProperty("--v", st.music.at / len * 100 + "%"); $("#now").textContent = D.clock(Math.floor(st.music.at)); $("#rest").textContent = "−" + D.clock(len - Math.floor(st.music.at)); },
-key(e) { if (e.key === " ") { $("#play").click(); return true; } } });
+}, tick() { const len = D.song()[3], r = $("[data-r=seek]"), now = wordAt(), ly = $(".ly>div"); if (ly && ly.dataset.now !== String(now)) { ly.dataset.now = now; ly.style.transform = `translateY(${32.5 - now * 27}px)`; [...ly.children].forEach((b, i) => b.classList.toggle("on", i === now)); } r.value = st.music.at; r.style.setProperty("--v", st.music.at / len * 100 + "%"); $("#now").textContent = D.clock(Math.floor(st.music.at)); $("#rest").textContent = "−" + D.clock(len - Math.floor(st.music.at)); },
+key(e) { if (e.key === " ") { $("#pp").click(); return true; } } });
 
 /* Clipboard */
 let find = "";

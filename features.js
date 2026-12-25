@@ -7,7 +7,7 @@ window.FEATURES = [
     "Combine PDFs and images into one PDF", "Zip a selection", "Group files that belong together", "Pin files so they stay", "Preview with Quick Look",
     "Collect new screenshots and screen recordings by itself"] },
   { name: "Now playing", page: "media", about: "Whatever is playing, with controls.", items: [
-    "Works with Apple Music, Spotify and YouTube", "Artwork and moving bars beside the closed notch", "Full player with seeking and volume", "A banner when the track changes", "Choose the speakers or headphones",
+    "Works with Apple Music, Spotify and YouTube", "Artwork and moving bars beside the closed notch", "Full player with seeking and volume", "Lyrics that follow the song, line by line", "A banner when the track changes", "Choose the speakers or headphones",
     "Like songs on Spotify", "Steps aside while you watch the video"] },
   { name: "Dashboard", page: "dashboard", about: "Your day on one page.", items: [
     "16 kinds of widgets, up to eight at a time", "Profiles for work, home and focus", "Weather for your city", "Next events from Calendar", "A greeting with your name", "A new quote every day", "Launch your favourite apps", "See how much of the working day is left"] },
