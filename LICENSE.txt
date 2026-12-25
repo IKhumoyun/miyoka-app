@@ -1,0 +1,15 @@
+Miyoka
+Copyright © 2026 Khumoyun Inoyatov. All rights reserved.
+
+You may install and use Miyoka for free, at home and at work, on as many Macs as you like.
+You may pass on the original, unchanged download, for free.
+
+You may not sell Miyoka, publish a changed version of it, or present it as your own,
+unless Khumoyun Inoyatov has agreed in writing.
+
+Miyoka is provided "as is", without warranty of any kind. As far as the law allows, the author is not
+liable for any damage that comes from using it.
+
+Miyoka contains components by other people under their own licences, which this text does not change:
+mediaremote-adapter (BSD 3-Clause), Sparkle and KeyboardShortcuts (MIT). Their texts are in the app,
+in Contents/Resources.

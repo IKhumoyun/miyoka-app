@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Miyoka</title>
+    <item>
+      <title>1.2.0</title>
+      <pubDate>Fri, 25 Dec 2026 11:08:05 -0000</pubDate>
+      <sparkle:version>28</sparkle:version>
+      <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<ul><li><b>Updates itself.</b> Miyoka looks for a new version every few hours and installs it when you quit or leave the Mac idle. The notch tells you when one is ready. You can check yourself, or switch it off, in Settings → General.</li></ul>]]></description>
+      <enclosure url="https://github.com/IKhumoyun/miyoka-app/raw/v1.2.0/Miyoka-1.2.0.dmg" type="application/octet-stream" sparkle:edSignature="qTjGgUnFCYXB9g0HieYhLIaZMymUcPiCGmsmMezACHpjfk7UPzvar7tAbr4jonDCwczGgpOR35vteSVWR40VBQ==" length="10939073"/>
+    </item>
+  </channel>
+</rss>
