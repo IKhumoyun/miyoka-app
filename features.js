@@ -34,6 +34,7 @@ window.FEATURES = [
   { name: "Typing practice", page: "typing", about: "Get faster, word by word.", items: ["Tests by time or by words", "Punctuation and numbers if you want them", "Speed, accuracy and a chart", "A best score for each test"] },
   { name: "Tools", page: "tools", about: "One icon for the rest.", items: ["Put any page behind one icon", "Show tools as tabs or tiles"] },
   { name: "The notch itself", about: "It fits the way you work.", items: [
+    "A tour with Miyoka on the first launch, if you want one", "Says why before macOS asks for a permission", 
     "Opens on hover, click, swipe or a shortcut", "Pages at the top, below or on the left", "Reorder pages, or hide them", "Swipe between pages with two fingers", "Pin it open", "Glass background with a transparency slider", "Works on every display",
     "Banner when you plug in or run low", "Banner when AirPods connect", "Reminder before a meeting, with a Join button", "Volume and brightness in the notch", "Lock the keyboard to clean it", "Updates itself, unless you switch that off", "Reads well with VoiceOver"] },
 ];
