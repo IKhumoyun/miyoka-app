@@ -3,13 +3,13 @@
   <channel>
     <title>Miyoka</title>
     <item>
-      <title>1.4.0</title>
-      <pubDate>Fri, 25 Dec 2026 15:56:53 -0000</pubDate>
-      <sparkle:version>31</sparkle:version>
-      <sparkle:shortVersionString>1.4.0</sparkle:shortVersionString>
+      <title>1.5.0</title>
+      <pubDate>Fri, 25 Dec 2026 16:27:44 -0000</pubDate>
+      <sparkle:version>32</sparkle:version>
+      <sparkle:shortVersionString>1.5.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<ul><li><b>What's new, in the app.</b> Settings → What's New lists every version and what it brought. The note after an update opens it. The website has the list too.</li><li><b>Send feedback.</b> Settings → Send Feedback, also in the menu bar menu: tell what is broken, suggest an idea or just say hi. Miyoka copies your message and opens the author's Telegram channel, or a new post on GitHub. You see everything that goes along, and you post it yourself.</li><li><b>If Miyoka falls over,</b> the notch says so at the next start and offers to tell the author. You can read the report first. It is never sent by itself.</li><li><b>About.</b> A page in Settings about Miyoka, its author and the work it builds on. The website has one too.</li><li><b>Help with the first launch.</b> If macOS won't open Miyoka, the website and GitHub show what to do, step by step.</li></ul>]]></description>
-      <enclosure url="https://github.com/IKhumoyun/miyoka-app/raw/v1.4.0/Miyoka-1.4.0.dmg" type="application/octet-stream" sparkle:edSignature="Bk7X7E4KUmju4tl/iihvzXuf/nCG/m+pt5HI2Mjk9hQmfg5sdpJ/VYo5YV+XdhtvGZdbcKykyuONAvFHbuG0BQ==" length="11184601"/>
+      <description><![CDATA[<ul><li><b>Buy the author a coffee.</b> If you like Miyoka, say thanks on taps.so: in Settings → About, in the menu bar menu or on the website. Miyoka stays free, and never asks by itself.</li></ul>]]></description>
+      <enclosure url="https://github.com/IKhumoyun/miyoka-app/raw/v1.5.0/Miyoka-1.5.0.dmg" type="application/octet-stream" sparkle:edSignature="0lmdNkZCNEJcIHdTeNjfs/ysmET4vSHrkeEa1FioNpOwwlxHX+gR0N/EP4vA8DPpJMBccrqKffXTQiRDzdJKCQ==" length="11185874"/>
     </item>
   </channel>
 </rss>

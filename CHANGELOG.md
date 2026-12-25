@@ -1,5 +1,9 @@
 # What’s new in Miyoka
 
+## 1.5.0 · 25 December 2026
+
+- **Buy the author a coffee.** If you like Miyoka, say thanks on taps.so: in Settings → About, in the menu bar menu or on the website. Miyoka stays free, and never asks by itself.
+
 ## 1.4.0 · 25 December 2026
 
 - **What's new, in the app.** Settings → What's New lists every version and what it brought. The note after an update opens it. The website has the list too.
