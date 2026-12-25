@@ -1,6 +1,16 @@
 // Made by scripts/changelog.py from docs/CHANGELOG.md. Change that file, not this one.
 window.CHANGES = [
  {
+  "version": "1.7.0",
+  "date": "26 December 2026",
+  "changes": [
+   "**Your pet sleeps when nothing happens.** Beside the camera it lies down and wakes for a new file, a visit or a walk.",
+   "**Walks.** Every 5 minutes the closed notch opens a little on both sides, and your pet walks back and forth twice, passing behind the camera. Then it plays a little: a ball, a firefly, a dash. Settings → Pet sets how often, how many times, and whether it plays. It stays in bed in Low Power Mode, while a timer is beside the camera, and where your menus leave no room.",
+   "**Headphones for music.** While something plays, your pet puts on headphones and nods along, in the notch and in its own tab.",
+   "**Lightning with the charger.** Plug it in and lightning strikes your pet, which shakes it off. Unplug it, and a bulb flickers and goes dark."
+  ]
+ },
+ {
   "version": "1.6.0",
   "date": "25 December 2026",
   "changes": [

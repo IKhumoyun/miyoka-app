@@ -15,7 +15,7 @@ D.S = {
   tools: ["timer", "world", "currency", "color", "calculator", "countdown", "teleprompter", "zen", "darts", "mirror", "devices", "sound", "screen"], layout: "tabs", place: "top",
   hover: true, delay: .12, edge: true, drags: true, glass: false, clear: .5, pinned: false, dark: window.MODE?.now === "dark",
   name: "Alex", greet: true, quote: true, weather: true, city: "London", dayStart: "09:00", dayEnd: "18:00", apps: ["Safari", "Mail", "Calendar", "Notes", "Messages", "Photos", "Music", "Settings"],
-  whenPaused: false, focus: 25, rest: 5, long: 15, bell: true, sun: true, minutes: 1, pet: "cat", petName: "Miyoka", petAt: "everywhere", beside: true, wears: "", season: false, format: "HEX", copies: true, record: true,
+  whenPaused: false, focus: 25, rest: 5, long: 15, bell: true, sun: true, minutes: 1, pet: "cat", petName: "Miyoka", petAt: "everywhere", beside: true, wanders: true, walkMinutes: 5, walkTimes: 2, plays: true, wears: "", season: false, format: "HEX", copies: true, record: true,
   figures: { cpu: true, gpu: true, memory: true, swap: true, disk: true, network: true, battery: true, devices: true }, every: 2, disconnected: true, claude: true, misc: {},
 };
 const S = D.S, pages = D.pages = {};

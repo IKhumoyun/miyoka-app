@@ -16,43 +16,46 @@ const side = right => { const [a, b] = room(); return right && b >= INNER[1] ? [
 const isRight = () => x + WIDE / 2 > width / 2;
 const spot = (right = Math.random() < .5) => between(...side(right)), far = () => spot(!isRight());
 
-/* What it may be up to. Each is a few steps, played one after the other. */
-const IDEAS = {
-  stroll: () => [go(far()), be("stand", between(.8, 2)), go(far()), be("stand", 1)],
-  look: () => [go(spot()), be("stand", 1.1), be("stand", 1.1, { turn: 1 }), be("stand", .9, { turn: 1 })],
-  nap: () => [go(spot(isRight()), 18), be("stand", .8), be("sleep", between(4, 6)), be("alert", .6), be("stand", .6)],
+/* It sleeps, and every few minutes it walks back and forth and plays a little. A visit is short: here the minutes are seconds. */
+const GAMES = {
+  look: () => [go(far()), be("stand", 1.1), be("stand", 1.1, { turn: 1 }), be("stand", .9, { turn: 1 })],
   dash: () => { const [a, b] = room(); return [be("duck", .5), go(b, 120), go(a, 120), go(spot(true), 110), be("pant", 2.2)]; },
-  // Out on one side, in again on the other.
-  round: () => { const right = face > 0; return [go(right ? width + 12 : -34, 40), be("stand", .9, { jump: right ? -34 : width + 12 }), go(spot(!right), 40), be("alert", .7)]; },
   ball: () => { const [a, b] = room(), from = x < (a + b) / 2 ? a : b, to = from === a ? b : a; return [go(from), be("duck", .6, { turnTo: to, ball: to }), { k: "chase" }, be("alert", .8, { love: 1 }), be("stand", 1)]; },
   hunt: () => [be("stand", .4), { k: "hunt", time: between(3.5, 5) }, be("alert", .8, { love: 1 }), be("stand", 1.2)],
 };
+const home = () => side(false)[1], laps = () => { const [a, b] = room(); return Array.from({ length: S.walkTimes }, () => [go(b), be("stand", .6), go(a), be("stand", .6)]).flat(); };
 let bag = [];
 const next = () => {
   if (st.timer.on || st.watch.on) return [go(far(), 58)]; // while you focus, it runs along
-  if (st.music.on && Math.random() < .5) return [go(spot(isRight())), be("nod", between(3, 5))];
-  // Every idea once before one comes again.
-  if (!bag.length) bag = Object.keys(IDEAS).sort(() => Math.random() - .5);
-  return IDEAS[bag.pop()]();
+  if (st.music.on) return [go(home()), be("nod", 1.6, { ahead: 1 })];
+  if (!S.wanders) return [go(home()), be("sleep", 2, { ahead: 1 })];
+  // Every game once before one comes again.
+  if (S.plays && !bag.length) bag = Object.keys(GAMES).sort(() => Math.random() - .5);
+  return [go(home()), be("sleep", S.walkMinutes, { ahead: 1 }), be("stand", .7), ...laps(), ...(S.plays ? [{ k: "game", name: bag.pop() }] : []), be("stand", .6)];
 };
 let rolling = null, insect = null;
 const FLIES = { light: "#ffb02e", dark: "#d8ff6a", snow: "#ffffff" }; // a butterfly, a firefly, a snowflake
 const begin = a => {
   a.left = a.time;
+  if (a.ahead) face = 1; if (a.k === "game") { script.unshift(...GAMES[a.name]()); act = null; return; }
   if (a.turn) face = -face; if (a.turnTo !== undefined) face = Math.sign(a.turnTo - x) || 1; if (a.jump !== undefined) x = a.jump;
   if (a.ball !== undefined) rolling = { x: x + WIDE / 2, to: a.ball + WIDE / 2, v: 0 };
   if (a.love) loved = 1;
   if (a.k === "hunt") { const [l, r] = side(isRight()); insect = { l: l + 4, r: r + 18, t: between(0, 9), x: (l + r) / 2, y: 6 }; }
 };
 D.stir = (pose, seconds = 2.5) => { rolling = insect = null; script = []; act = be(pose, seconds); begin(act); };
-D.play = idea => { rolling = insect = null; act = null; script = IDEAS[idea](); };
+D.play = game => { rolling = insect = null; act = null; script = game === "walk" ? laps() : GAMES[game](); };
+// Something else to do: music, a clock, another setting.
+const mood = () => [st.music.on, st.timer.on || st.watch.on, S.wanders, S.walkMinutes, S.walkTimes, S.plays].join();
+let was = "";
 
 D.walk = dt => {
-  box.hidden = !S.beside || !D.company() || D.isOpen(); if (box.hidden) return;
-  let pose = "stand", up = 0;
-  if (still.matches) x = side(false)[1];
+  box.hidden = !S.beside || !D.company() || D.isOpen() || D.hasBanner?.(); if (box.hidden) return;
+  let pose = st.music.on ? "nod" : "sleep", up = 0;
+  if (mood() !== was) { was = mood(); rolling = insect = act = null; script = []; }
+  if (still.matches) x = home();
   else {
-    if (!act) { if (!script.length) script = next(); act = script.shift(); begin(act); }
+    if (!act) { if (!script.length) script = next(); while (!act && script.length) { act = script.shift(); begin(act); } if (!act) return; }
     const to = (goal, speed) => { const d = goal - x, hidden = Math.abs(x + WIDE / 2 - width / 2) < (CAMERA - WIDE) / 2, step = speed * dt * (hidden ? 2 : 1); // it hurries where nobody sees it
       if (Math.abs(d) > .5) face = Math.sign(d); x += Math.sign(d) * Math.min(Math.abs(d), step); return Math.abs(goal - x) < .5; };
     if (act.k === "go") { pose = "run"; if (to(act.to, act.speed)) act = null; }

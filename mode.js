@@ -20,7 +20,7 @@ night.addEventListener("change", () => { if (!kept) MODE.set(night.matches ? "da
 
 let sky = null;
 function show() {
-  document.querySelectorAll("#looks button").forEach(b => b.setAttribute("aria-pressed", b.dataset.look === MODE.now));
+  document.querySelectorAll("#looks [data-look]").forEach(b => b.setAttribute("aria-pressed", b.dataset.look === MODE.now));
   if (MODE.now === "snow" && !still.matches) sky ||= snow(); else { sky?.stop(); sky = null; }
 }
 document.addEventListener("DOMContentLoaded", () => {
@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const place = () => narrow.matches && desk ? desk.before(box) : document.body.append(box); place(); narrow.addEventListener("change", place);
   box.setAttribute("role", "group"); box.setAttribute("aria-label", "Look of this page");
   box.innerHTML = Object.entries(LOOKS).map(([key, [name, icon]]) => `<button data-look="${key}" title="${name}" aria-label="${name}"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg></button>`).join("");
-  box.onclick = e => { const b = e.target.closest("button"); if (b) MODE.set(b.dataset.look); };
+  box.onclick = e => { const b = e.target.closest("[data-look]"); if (b) MODE.set(b.dataset.look); };
   show();
 });
 

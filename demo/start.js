@@ -25,7 +25,7 @@ setInterval(() => {
   if (t.on) { t.left = Math.max(0, t.left - dt); if (!t.left) D.timerEnds(); }
   if (m.on) { m.at += dt; if (m.at >= D.song()[3]) { D.skip(1); if (D.current === "media" || D.current === "dashboard") D.draw(); } }
   notch.classList.toggle("playing", m.on);
-  const song = m.on ? "song " + m.i : ""; if (song !== heard) { heard = song; D.ears(); if (song) D.stir("nod", 5); }
+  const song = m.on ? "song " + m.i : ""; if (song !== heard) { heard = song; D.ears(); }
   const ear = t.on ? D.clock(t.left) : st.watch.on ? D.clock(Math.floor(D.elapsed())) : ""; if (ear !== shown) { shown = ear; D.ears(); }
 }, 200);
 const tell = () => { $("#clock").textContent = new Date().toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); };
