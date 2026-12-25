@@ -3,13 +3,13 @@
   <channel>
     <title>Miyoka</title>
     <item>
-      <title>1.5.0</title>
-      <pubDate>Fri, 25 Dec 2026 16:27:44 -0000</pubDate>
-      <sparkle:version>32</sparkle:version>
-      <sparkle:shortVersionString>1.5.0</sparkle:shortVersionString>
+      <title>1.6.0</title>
+      <pubDate>Fri, 25 Dec 2026 18:27:29 -0000</pubDate>
+      <sparkle:version>36</sparkle:version>
+      <sparkle:shortVersionString>1.6.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<ul><li><b>Buy the author a coffee.</b> If you like Miyoka, say thanks on taps.so: in Settings → About, in the menu bar menu or on the website. Miyoka stays free, and never asks by itself.</li></ul>]]></description>
-      <enclosure url="https://github.com/IKhumoyun/miyoka-app/raw/v1.5.0/Miyoka-1.5.0.dmg" type="application/octet-stream" sparkle:edSignature="0lmdNkZCNEJcIHdTeNjfs/ysmET4vSHrkeEa1FioNpOwwlxHX+gR0N/EP4vA8DPpJMBccrqKffXTQiRDzdJKCQ==" length="11185874"/>
+      <description><![CDATA[<ul><li><b>Your pet, all over the notch.</b> It runs in with the banners: jumps for a meeting or a to-do, comes along with the charger and nods off at a low battery. It waits on empty pages, runs while you practise typing, breathes with you in Zen and pants when the processor is busy.</li><li><b>Beside the camera.</b> While the notch is closed your pet sits next to it, nods to a new song, gets ready to catch a file and dozes when you are away. It moves only for a moment, so it is easy on the battery, and it stays out of full screen apps.</li><li><b>As much pet as you like.</b> Settings → Pet: Everywhere, Only in its own tab, or Off. The place beside the camera has a switch of its own.</li><li><b>Real work earns treats.</b> To-dos you tick off, a Zen session and a new typing best now feed your pet, as focus sessions and games already do.</li><li><b>Clothes.</b> A scarf after 7 days together, a cap after 30, and a crown for a best score in every game. In December and on its birthday it dresses up by itself, unless you switch that off.</li><li><b>A pet widget for the Dashboard,</b> with how your pet feels and a button to feed it.</li><li><b>2048 moves like the original.</b> Equal tiles slide together and the new one pops out of them, points float up from the score, and the last move can be seen before the game ends.</li><li><b>Jump gets harder.</b> It keeps getting faster for as long as you last, and flying monsters come at you: hold ↓ to duck under them, or press it in the air to drop.</li><li><b>Blocks looks the part.</b> A framed well with a grid, blocks with lit edges, boxes for the score, lines, level and next piece, an outline where a piece will land, and full rows that go out from the middle.</li></ul>]]></description>
+      <enclosure url="https://github.com/IKhumoyun/miyoka-app/raw/v1.6.0/Miyoka-1.6.0.dmg" type="application/octet-stream" sparkle:edSignature="jprw5XCP/1tBt864b4huIrAsUFaIwmp872+9Rkf054TeyB09XG/Q8bHYAJQafJaDZnRX2ObFXTx2QRtjpaJdBg==" length="11419506"/>
     </item>
   </channel>
 </rss>

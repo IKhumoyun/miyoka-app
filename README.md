@@ -7,7 +7,7 @@
 **Your MacBook’s notch, put to work.**<br>
 A shelf for files, music controls, timers, notes, a teleprompter, many small tools and a pixel cat, one hover away.
 
-### [Download Miyoka 1.5.0](https://github.com/IKhumoyun/miyoka-app/raw/v1.5.0/Miyoka-1.5.0.dmg)
+### [Download Miyoka 1.6.0](https://github.com/IKhumoyun/miyoka-app/raw/v1.6.0/Miyoka-1.6.0.dmg)
 
 Free, for macOS 14 or later, on Apple silicon and Intel
 
@@ -37,7 +37,7 @@ Files, music, a timer, a teleprompter and a cat who wants to play. There is musi
 </tr>
 </table>
 
-## All 123 features
+## All 129 features
 
 Click a line to see what is in it.
 
@@ -68,7 +68,7 @@ Click a line to see what is in it.
 </details>
 <details><summary><b>Dashboard</b> · Your day on one page.</summary>
 
-- 15 kinds of widgets, up to eight at a time
+- 16 kinds of widgets, up to eight at a time
 - Profiles for work, home and focus
 - Weather for your city
 - Next events from Calendar
@@ -224,8 +224,14 @@ Click a line to see what is in it.
 
 - A cat, a dog or a dino with a name
 - Food, mood and energy
-- Tells you when a focus session ends
-- Jump
+- Everywhere, only in its own tab, or off
+- Sits beside the camera, nods to a new song and dozes when you are away
+- Brings you the banners: a meeting, a to-do, a low battery
+- Waits on empty pages
+- Treats for games, focus sessions, to-dos, Zen and typing
+- Earns a scarf, a cap and a crown
+- Dresses up for December and its birthday
+- Jump, faster and faster, with monsters to duck under
 - 2048
 - Blocks
 - Minesweeper
@@ -271,7 +277,7 @@ Click a line to see what is in it.
 
 ## Install
 
-1. [Download Miyoka](https://github.com/IKhumoyun/miyoka-app/raw/v1.5.0/Miyoka-1.5.0.dmg), open the file and drag Miyoka into Applications.
+1. [Download Miyoka](https://github.com/IKhumoyun/miyoka-app/raw/v1.6.0/Miyoka-1.6.0.dmg), open the file and drag Miyoka into Applications.
 2. Open Miyoka. macOS stops it the first time.
 3. In System Settings → Privacy & Security, click **Open Anyway**. [Every step is below.](#if-your-mac-wont-open-miyoka)
 
@@ -308,9 +314,17 @@ Do this only for a copy you downloaded from [github.com/IKhumoyun/miyoka-app](ht
 <details><summary><b>How do I get a new version?</b></summary><p>Miyoka updates itself. It looks for a new version every few hours and installs it when you quit or leave the Mac idle. You can check yourself, or switch this off, in Settings → General. <a href="https://ikhumoyun.github.io/miyoka-app/changes.html">See what each version brought.</a></p></details>
 <details><summary><b>I found a bug, or I have an idea. Where do I tell you?</b></summary><p>In Miyoka, open Settings → Send Feedback. It copies your message and opens the <a href="https://t.me/khumoyun_codes">author’s Telegram channel</a>. If you prefer GitHub, <a href="https://github.com/IKhumoyun/miyoka-app/issues">post it there</a>.</p></details>
 
-## New in 1.5.0
+## New in 1.6.0
 
-- **Buy the author a coffee.** If you like Miyoka, say thanks on taps.so: in Settings → About, in the menu bar menu or on the website. Miyoka stays free, and never asks by itself.
+- **Your pet, all over the notch.** It runs in with the banners: jumps for a meeting or a to-do, comes along with the charger and nods off at a low battery. It waits on empty pages, runs while you practise typing, breathes with you in Zen and pants when the processor is busy.
+- **Beside the camera.** While the notch is closed your pet sits next to it, nods to a new song, gets ready to catch a file and dozes when you are away. It moves only for a moment, so it is easy on the battery, and it stays out of full screen apps.
+- **As much pet as you like.** Settings → Pet: Everywhere, Only in its own tab, or Off. The place beside the camera has a switch of its own.
+- **Real work earns treats.** To-dos you tick off, a Zen session and a new typing best now feed your pet, as focus sessions and games already do.
+- **Clothes.** A scarf after 7 days together, a cap after 30, and a crown for a best score in every game. In December and on its birthday it dresses up by itself, unless you switch that off.
+- **A pet widget for the Dashboard,** with how your pet feels and a button to feed it.
+- **2048 moves like the original.** Equal tiles slide together and the new one pops out of them, points float up from the score, and the last move can be seen before the game ends.
+- **Jump gets harder.** It keeps getting faster for as long as you last, and flying monsters come at you: hold ↓ to duck under them, or press it in the air to drop.
+- **Blocks looks the part.** A framed well with a grid, blocks with lit edges, boxes for the score, lines, level and next piece, an outline where a piece will land, and full rows that go out from the middle.
 
 [Every version](CHANGELOG.md)
 
