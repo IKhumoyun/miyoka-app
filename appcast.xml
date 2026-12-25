@@ -3,13 +3,13 @@
   <channel>
     <title>Miyoka</title>
     <item>
-      <title>1.7.0</title>
-      <pubDate>Fri, 25 Dec 2026 20:05:27 -0000</pubDate>
-      <sparkle:version>37</sparkle:version>
-      <sparkle:shortVersionString>1.7.0</sparkle:shortVersionString>
+      <title>1.8.0</title>
+      <pubDate>Fri, 25 Dec 2026 20:36:06 -0000</pubDate>
+      <sparkle:version>38</sparkle:version>
+      <sparkle:shortVersionString>1.8.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<ul><li><b>Your pet sleeps when nothing happens.</b> Beside the camera it lies down and wakes for a new file, a visit or a walk.</li><li><b>Walks.</b> Every 5 minutes the closed notch opens a little on both sides, and your pet walks back and forth twice, passing behind the camera. Then it plays a little: a ball, a firefly, a dash. Settings → Pet sets how often, how many times, and whether it plays. It stays in bed in Low Power Mode, while a timer is beside the camera, and where your menus leave no room.</li><li><b>Headphones for music.</b> While something plays, your pet puts on headphones and nods along, in the notch and in its own tab.</li><li><b>Lightning with the charger.</b> Plug it in and lightning strikes your pet, which shakes it off. Unplug it, and a bulb flickers and goes dark.</li></ul>]]></description>
-      <enclosure url="https://github.com/IKhumoyun/miyoka-app/raw/v1.7.0/Miyoka-1.7.0.dmg" type="application/octet-stream" sparkle:edSignature="JaUfltsNnrCmtpLYt7I1fvSbhOew14Ly/+KI2jQwiyCHpnXkbdhd1mXMDNWXHomT6g9I6dKC3cy3YarXIQgTDQ==" length="11548918"/>
+      <description><![CDATA[<ul><li><b>Lyrics.</b> Press the speech bubble in the player and read along: the line being sung lights up, and a click on a line goes there. Songs nobody has timed show their words to scroll. The lyrics come from LRCLIB, a free library, which receives the title, artist and length of the song only while the lyrics are open. Off until you turn them on.</li></ul>]]></description>
+      <enclosure url="https://github.com/IKhumoyun/miyoka-app/raw/v1.8.0/Miyoka-1.8.0.dmg" type="application/octet-stream" sparkle:edSignature="DQ2DvYFgxJ/ROIEU1p0KyZjO6IPmJinwXGP+Qq+xLGnc3Ib6NpDfbMiFqtHBMqkX3qPJASJV+4bR5YeI3KpEDw==" length="11654563"/>
     </item>
   </channel>
 </rss>

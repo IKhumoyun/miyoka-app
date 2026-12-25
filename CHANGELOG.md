@@ -1,5 +1,9 @@
 # What’s new in Miyoka
 
+## 1.8.0 · 26 December 2026
+
+- **Lyrics.** Press the speech bubble in the player and read along: the line being sung lights up, and a click on a line goes there. Songs nobody has timed show their words to scroll. The lyrics come from LRCLIB, a free library, which receives the title, artist and length of the song only while the lyrics are open. Off until you turn them on.
+
 ## 1.7.0 · 26 December 2026
 
 - **Your pet sleeps when nothing happens.** Beside the camera it lies down and wakes for a new file, a visit or a walk.

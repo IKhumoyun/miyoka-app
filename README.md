@@ -7,7 +7,7 @@
 **Your MacBook’s notch, put to work.**<br>
 A shelf for files, music controls, timers, notes, a teleprompter, many small tools and a pixel cat, one hover away.
 
-### [Download Miyoka 1.7.0](https://github.com/IKhumoyun/miyoka-app/raw/v1.7.0/Miyoka-1.7.0.dmg)
+### [Download Miyoka 1.8.0](https://github.com/IKhumoyun/miyoka-app/raw/v1.8.0/Miyoka-1.8.0.dmg)
 
 Free, for macOS 14 or later, on Apple silicon and Intel
 
@@ -37,7 +37,7 @@ Files, music, a timer, a teleprompter and a cat who wants to play. There is musi
 </tr>
 </table>
 
-## All 132 features
+## All 133 features
 
 Click a line to see what is in it.
 
@@ -60,6 +60,7 @@ Click a line to see what is in it.
 - Works with Apple Music, Spotify and YouTube
 - Artwork and moving bars beside the closed notch
 - Full player with seeking and volume
+- Lyrics that follow the song, line by line
 - A banner when the track changes
 - Choose the speakers or headphones
 - Like songs on Spotify
@@ -280,7 +281,7 @@ Click a line to see what is in it.
 
 ## Install
 
-1. [Download Miyoka](https://github.com/IKhumoyun/miyoka-app/raw/v1.7.0/Miyoka-1.7.0.dmg), open the file and drag Miyoka into Applications.
+1. [Download Miyoka](https://github.com/IKhumoyun/miyoka-app/raw/v1.8.0/Miyoka-1.8.0.dmg), open the file and drag Miyoka into Applications.
 2. Open Miyoka. macOS stops it the first time.
 3. In System Settings → Privacy & Security, click **Open Anyway**. [Every step is below.](#if-your-mac-wont-open-miyoka)
 
@@ -306,8 +307,8 @@ Do this only for a copy you downloaded from [github.com/IKhumoyun/miyoka-app](ht
 ## What’s yours stays on your Mac
 
 - **Kept only on your Mac.** Files on the shelf, notes, to-dos, clipboard history, screen time, scripts and photos. There is no account and no server of ours.
-- **Off until you say so.** Clipboard history, screen time, weather and Claude Code start switched off. The camera runs only while the mirror is open.
-- **What uses the internet.** Weather asks Open-Meteo about your city. Currency gets rates from Frankfurter; your amounts are never sent. Spotify likes work only if you connect Spotify. To find new versions, Miyoka asks GitHub; you can switch that off. Miyoka sends no feedback or crash reports: it copies your message, and you post it on Telegram or GitHub yourself.
+- **Off until you say so.** Clipboard history, screen time, weather, lyrics and Claude Code start switched off. The camera runs only while the mirror is open.
+- **What uses the internet.** Weather asks Open-Meteo about your city. Currency gets rates from Frankfurter; your amounts are never sent. Lyrics come from LRCLIB, which gets the title, artist and length of a song while its lyrics are open. Spotify likes work only if you connect Spotify. To find new versions, Miyoka asks GitHub; you can switch that off. Miyoka sends no feedback or crash reports: it copies your message, and you post it on Telegram or GitHub yourself.
 
 ## Questions
 
@@ -317,12 +318,9 @@ Do this only for a copy you downloaded from [github.com/IKhumoyun/miyoka-app](ht
 <details><summary><b>How do I get a new version?</b></summary><p>Miyoka updates itself. It looks for a new version every few hours and installs it when you quit or leave the Mac idle. You can check yourself, or switch this off, in Settings → General. <a href="https://ikhumoyun.github.io/miyoka-app/changes.html">See what each version brought.</a></p></details>
 <details><summary><b>I found a bug, or I have an idea. Where do I tell you?</b></summary><p>In Miyoka, open Settings → Send Feedback. It copies your message and opens the <a href="https://t.me/khumoyun_codes">author’s Telegram channel</a>. If you prefer GitHub, <a href="https://github.com/IKhumoyun/miyoka-app/issues">post it there</a>.</p></details>
 
-## New in 1.7.0
+## New in 1.8.0
 
-- **Your pet sleeps when nothing happens.** Beside the camera it lies down and wakes for a new file, a visit or a walk.
-- **Walks.** Every 5 minutes the closed notch opens a little on both sides, and your pet walks back and forth twice, passing behind the camera. Then it plays a little: a ball, a firefly, a dash. Settings → Pet sets how often, how many times, and whether it plays. It stays in bed in Low Power Mode, while a timer is beside the camera, and where your menus leave no room.
-- **Headphones for music.** While something plays, your pet puts on headphones and nods along, in the notch and in its own tab.
-- **Lightning with the charger.** Plug it in and lightning strikes your pet, which shakes it off. Unplug it, and a bulb flickers and goes dark.
+- **Lyrics.** Press the speech bubble in the player and read along: the line being sung lights up, and a click on a line goes there. Songs nobody has timed show their words to scroll. The lyrics come from LRCLIB, a free library, which receives the title, artist and length of the song only while the lyrics are open. Off until you turn them on.
 
 [Every version](CHANGELOG.md)
 
@@ -336,6 +334,6 @@ Miyoka is free, without ads or accounts. If it saves you a few clicks a day, a c
 
 Miyoka is designed and built by Khumoyun Inoyatov: [Telegram](https://t.me/khumoyun_codes) · [GitHub](https://github.com/IKhumoyun) · [taps](https://taps.so/khumoyun_codes). Found a bug, or have an idea? Tell me on Telegram, or [post it here](https://github.com/IKhumoyun/miyoka-app/issues).
 
-Media detection uses mediaremote-adapter (BSD-3-Clause). Weather data by [Open-Meteo.com](https://open-meteo.com/). Mac and MacBook are trademarks of Apple Inc.
+Media detection uses mediaremote-adapter (BSD-3-Clause). Weather data by [Open-Meteo.com](https://open-meteo.com/). Lyrics from [LRCLIB](https://lrclib.net/). Mac and MacBook are trademarks of Apple Inc.
 
 Free to use, not open source: see [LICENSE.txt](LICENSE.txt). © 2026 Khumoyun Inoyatov.
