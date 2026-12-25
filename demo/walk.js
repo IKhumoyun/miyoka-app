@@ -8,12 +8,11 @@ let x = 20, face = 1, y = 0, act = null, script = [], loved = 0, before = "";
 
 const between = (a, b) => a + Math.random() * (b - a);
 // The camera takes the middle: the pet walks behind it, unseen, and never stops there.
-const CAMERA = 140; let width = 400;
-const measure = () => { if (!D.isOpen()) width = Math.min(400, innerWidth - 44); };
+const CAMERA = 140, width = 270, INNER = [width / 2 - CAMERA / 2 - WIDE - 2, width / 2 + CAMERA / 2 + 2]; // where the two sides end at the camera
 // From the left edge, or what lies there, to the clock or the bars on the right.
-const room = () => [S.whenPaused ? 34 : 6, width - WIDE - 6 - (st.timer.on || st.watch.on ? 50 : st.music.on ? 26 : 0)];
+const room = () => { const right = width - WIDE - 6 - (st.timer.on || st.watch.on ? 50 : st.music.on ? 22 : 0); return [S.whenPaused ? 34 : 6, right < INNER[1] ? INNER[0] : right]; }; // beside a clock the right side has no room
 const go = (to, speed = 28) => ({ k: "go", to, speed }), be = (pose, time, more) => ({ k: "be", pose, time, ...more });
-const side = right => { const [a, b] = room(), half = width / 2; return right ? [half + CAMERA / 2 + 2, b] : [a, half - CAMERA / 2 - WIDE - 2]; };
+const side = right => { const [a, b] = room(); return right && b >= INNER[1] ? [INNER[1], b] : [a, INNER[0]]; };
 const isRight = () => x + WIDE / 2 > width / 2;
 const spot = (right = Math.random() < .5) => between(...side(right)), far = () => spot(!isRight());
 
@@ -43,14 +42,14 @@ const begin = a => {
   if (a.turn) face = -face; if (a.turnTo !== undefined) face = Math.sign(a.turnTo - x) || 1; if (a.jump !== undefined) x = a.jump;
   if (a.ball !== undefined) rolling = { x: x + WIDE / 2, to: a.ball + WIDE / 2, v: 0 };
   if (a.love) loved = 1;
-  if (a.k === "hunt") { const [l, r] = side(isRight()); insect = { l: l + 10, r: r + 10, t: between(0, 9), x: (l + r) / 2, y: 6 }; }
+  if (a.k === "hunt") { const [l, r] = side(isRight()); insect = { l: l + 4, r: r + 18, t: between(0, 9), x: (l + r) / 2, y: 6 }; }
 };
 D.stir = (pose, seconds = 2.5) => { rolling = insect = null; script = []; act = be(pose, seconds); begin(act); };
 D.play = idea => { rolling = insect = null; act = null; script = IDEAS[idea](); };
 
 D.walk = dt => {
   box.hidden = !S.beside || !D.company() || D.isOpen(); if (box.hidden) return;
-  let pose = "stand", up = 0; measure();
+  let pose = "stand", up = 0;
   if (still.matches) x = side(false)[1];
   else {
     if (!act) { if (!script.length) script = next(); act = script.shift(); begin(act); }
