@@ -44,7 +44,7 @@ const begin = a => {
   if (a.k === "hunt") { const [l, r] = side(isRight()); insect = { l: l + 4, r: r + 18, t: between(0, 9), x: (l + r) / 2, y: 6 }; }
 };
 D.stir = (pose, seconds = 2.5) => { rolling = insect = null; script = []; act = be(pose, seconds); begin(act); };
-D.play = game => { rolling = insect = null; act = null; script = game === "walk" ? laps() : GAMES[game](); };
+D.play = game => { rolling = insect = null; act = null; script = Array.isArray(game) ? game : game === "walk" ? laps() : GAMES[game](); };
 // Something else to do: music, a clock, another setting.
 const mood = () => [st.music.on, st.timer.on || st.watch.on, S.wanders, S.walkMinutes, S.walkTimes, S.plays].join();
 let was = "";

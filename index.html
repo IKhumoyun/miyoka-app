@@ -86,9 +86,9 @@
   <section id="look" class="band">
     <h2>Open it, glance, get back to work</h2>
     <div class="shots">
-      <figure class="wide"><div class="film"><video id="film" src="miyoka.mp4" poster="img/film.webp" width="1920" height="1080" preload="none" controls playsinline aria-label="A one-minute film of Miyoka at work, with its words on the picture"></video>
-        <button id="play" hidden aria-label="Play the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12Z"/></svg></button></div>
-        <figcaption><h3>Meet Miyoka in a minute</h3><p>Files, music, a timer, a teleprompter and a cat who wants to play. There is music too, so mind your volume.</p></figcaption></figure>
+      <figure class="wide"><div class="film"><video id="film" src="miyoka.mp4" poster="img/film.webp" width="1920" height="1080" preload="none" controls playsinline aria-label="A one-minute film of a day with Miyoka and the cat who lives in it, with its words on the picture"></video>
+        <button id="play" data-goatcounter-click="film" data-goatcounter-title="Played the film" hidden aria-label="Play the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12Z"/></svg></button></div>
+        <figcaption><h3>A day with Miyoka</h3><p>Files, music with lyrics, a timer, a teleprompter, and a cat who joins in with all of it. There is music too, so mind your volume.</p></figcaption></figure>
       <figure><div class="stage s2"><img src="img/media.webp" alt="The player in the open notch, with artwork, a seek bar and volume" loading="lazy"></div>
         <figcaption><h3>Music without the window</h3><p>Artwork and bars sit beside the camera while something plays. Hover for the full player.</p></figcaption></figure>
       <figure><div class="stage s3"><img src="img/stats.webp" alt="System stats: CPU, GPU, memory, swap, disk, network, battery and devices" loading="lazy"></div>
@@ -116,7 +116,7 @@
     <div class="columns">
       <div><h3>Kept only on your Mac</h3><p>Files on the shelf, notes, to-dos, clipboard history, screen time, scripts and photos. There is no account and no server of ours.</p></div>
       <div><h3>Off until you say so</h3><p>Clipboard history, screen time, weather, lyrics and Claude Code start switched off. The camera runs only while the mirror is open.</p></div>
-      <div><h3>What uses the internet</h3><p>Weather asks Open-Meteo about your city. Currency gets rates from Frankfurter; your amounts are never sent. Lyrics come from LRCLIB, which gets the title, artist and length of a song while its lyrics are open. Spotify likes work only if you connect Spotify. To find new versions, Miyoka asks GitHub; you can switch that off. Miyoka sends no feedback or crash reports: it copies your message, and you post it on Telegram or GitHub yourself.</p></div>
+      <div><h3>What uses the internet</h3><p>Weather asks Open-Meteo about your city. Currency gets rates from Frankfurter; your amounts are never sent. Lyrics come from LRCLIB, which gets the title, artist and length of a song while its lyrics are open. Spotify likes work only if you connect Spotify. To find new versions, Miyoka asks GitHub; you can switch that off. Miyoka sends no feedback or crash reports: it copies your message, and you post it on Telegram or GitHub yourself. The app counts nothing about you. The website counts visits and downloads with GoatCounter, without cookies.</p></div>
     </div>
   </section>
 
@@ -137,29 +137,29 @@
     <div><h2>About Miyoka</h2>
       <p>Miyoka is a pixel cat, and the app she lives in: a home for small tools in the notch of your MacBook. Khumoyun Inoyatov designs and builds it, and shares it for free.</p>
       <p>On Telegram, Khumoyun writes in Uzbek about programming and a developer’s life.</p>
-      <p class="out"><a href="https://taps.so/khumoyun_codes" data-coffee>Buy the author a coffee</a><a href="https://t.me/khumoyun_codes">Telegram: khumoyun_codes</a><a href="https://github.com/IKhumoyun">GitHub: IKhumoyun</a></p></div>
+      <p class="out"><a href="https://taps.so/khumoyun_codes" data-coffee data-goatcounter-click="coffee" data-goatcounter-title="Went to buy a coffee">Buy the author a coffee</a><a href="https://t.me/khumoyun_codes">Telegram: khumoyun_codes</a><a href="https://github.com/IKhumoyun">GitHub: IKhumoyun</a></p></div>
   </section>
 </main>
 
-<footer class="band"><p><b>Miyoka</b> <span id="version"></span> · <a href="#about">About</a> · <a href="changes.html">What’s new</a> · <a href="https://taps.so/khumoyun_codes" data-coffee>Buy the author a coffee</a></p><p>© 2026 Khumoyun Inoyatov. Free to use, at home and at work.</p><p>Media detection uses mediaremote-adapter (BSD-3-Clause). Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>. Lyrics from <a href="https://lrclib.net/">LRCLIB</a>. The notch above is a copy of the app made for this page: its songs, apps and figures are made up, and what you type stays in your browser. Mac and MacBook are trademarks of Apple Inc.</p></footer>
+<footer class="band"><p><b>Miyoka</b> <span id="version"></span> · <a href="#about">About</a> · <a href="changes.html">What’s new</a> · <a href="https://taps.so/khumoyun_codes" data-coffee data-goatcounter-click="coffee" data-goatcounter-title="Went to buy a coffee">Buy the author a coffee</a></p><p>© 2026 Khumoyun Inoyatov. Free to use, at home and at work.</p><p>Media detection uses mediaremote-adapter (BSD-3-Clause). Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>. Lyrics from <a href="https://lrclib.net/">LRCLIB</a>. The notch above is a copy of the app made for this page: its songs, apps and figures are made up, and what you type stays in your browser. Mac and MacBook are trademarks of Apple Inc.</p></footer>
 
 <div id="cover" hidden></div>
 <div id="toast" role="status"></div>
 <div id="buddy"><button aria-label="Hear what Miyoka says"><canvas class="cat" data-pet="cat" data-ink="#0f3f3c" data-pose="stand" width="16" height="15"></canvas></button><p></p></div>
 
-<button id="download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg>Download for Mac</button>
+<button id="download" data-goatcounter-click="download-button" data-goatcounter-title="Pressed Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg>Download for Mac</button>
 
 <dialog id="coffee" aria-labelledby="coffee-title">
   <form method="dialog"><button class="x" aria-label="Close">×</button></form>
   <svg class="cup" viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="74" cy="108" rx="58" ry="8" fill="#0f3f3c" opacity=".18"/><path d="M112 48h12a18 18 0 0 1 0 36h-14" fill="none" stroke="#e4482b" stroke-width="9"/><path d="M28 40h90v28a36 36 0 0 1-36 36H64a36 36 0 0 1-36-36Z" fill="#ff5f3d"/><path d="M98 40h20v28a36 36 0 0 1-36 36h-6c14-6 22-20 22-36Z" fill="#e4482b"/><ellipse cx="73" cy="40" rx="45" ry="9" fill="#ffd9c9"/><ellipse cx="73" cy="41" rx="38" ry="6" fill="#6b3a25"/><path class="steam" d="M58 26c-6-8 6-10 0-20M76 26c-6-8 6-10 0-20M94 26c-6-8 6-10 0-20" fill="none" stroke="#9cc9c4" stroke-width="4" stroke-linecap="round"/></svg>
   <div id="ask-step"><h2 id="coffee-title">Buy the author a coffee?</h2>
     <p>Miyoka is free. If it saves you a few clicks a day, a coffee is a kind way to say thanks. You choose the amount on taps.so. The download is yours either way.</p>
-    <a id="buy" class="main" target="_blank" rel="noopener">Buy a coffee</a>
+    <a id="buy" data-goatcounter-click="coffee" data-goatcounter-title="Went to buy a coffee" class="main" target="_blank" rel="noopener">Buy a coffee</a>
     <button id="later">Not now, just download</button></div>
   <div id="link-step" hidden><h2 id="thanks">Here is your download</h2>
-    <a id="file" class="main" download>Download Miyoka</a>
+    <a id="file" data-goatcounter-click="download-start" data-goatcounter-title="Started the download" class="main" download>Download Miyoka</a>
     <ol><li>Open the file and drag Miyoka into Applications.</li><li>Open Miyoka. macOS will stop it the first time.</li><li>In System Settings → Privacy &amp; Security, click <b>Open Anyway</b>.</li></ol><p class="stuck"><a href="open.html" target="_blank" rel="noopener">Show me these steps with pictures</a></p>
-    <p id="remind" hidden>Enjoy Miyoka! If she earns it, <a data-coffee target="_blank" rel="noopener">buy the author a coffee</a>.</p></div>
+    <p id="remind" hidden>Enjoy Miyoka! If she earns it, <a data-coffee data-goatcounter-click="coffee" data-goatcounter-title="Went to buy a coffee" target="_blank" rel="noopener">buy the author a coffee</a>.</p></div>
 </dialog>
 
 <script src="features.js"></script>
@@ -178,5 +178,6 @@
 <script src="demo/settings.js"></script>
 <script src="demo/start.js"></script>
 <script src="guide.js"></script>
+<script src="count.js"></script>
 </body>
 </html>
