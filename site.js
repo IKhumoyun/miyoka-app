@@ -38,4 +38,12 @@ $("#download").onclick = () => { $("#thanks").textContent = "Here is your downlo
 $("#buy").onclick = () => { $("#thanks").textContent = "Thank you! Here is your download"; step(true); };
 $("#later").onclick = () => { $("#thanks").textContent = "Here is your download"; step(true); };
 dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
+
+/* The film: one big button first, the browser's own controls once it plays. Nothing loads before the click. */
+const film = $("#film"), play = $("#play");
+film.controls = false; play.hidden = false;
+play.onclick = () => { play.hidden = true; film.controls = true; film.focus({ preventScroll: true }); film.scrollIntoView({ block: "center" }); film.play().catch(() => {}); };
+// Nothing floats over the picture while it plays.
+for (const [event, on] of [["play", true], ["pause", false], ["ended", false]]) film.addEventListener(event, () => document.body.classList.toggle("watching", on));
+film.onended = () => { film.controls = false; play.hidden = false; film.load(); };
 }

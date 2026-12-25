@@ -22,7 +22,7 @@ const LAST = STEPS.length - 1;
 
 /* What she says beside the rest of the page. */
 const PLACES = [
-  ["#look", "These are real pictures of my home. That pretty cat? Me."],
+  ["#look", "I’m in a film! And below are real pictures of my home."],
   ["#features", `All ${count} things, counted by paw. Search for the one you need.`],
   ["#privacy", "I keep secrets. Your files and notes never leave your Mac."],
   ["#questions", "macOS is shy with strangers. One click on Open Anyway and I’m in."],
