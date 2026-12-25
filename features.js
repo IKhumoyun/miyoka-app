@@ -1,0 +1,39 @@
+// Every feature of Miyoka, once. The page counts these lines, so the number is always true.
+// `page` names the notch page a group is about (NotchViewModel.Tab); scripts/check-website.py makes sure
+// none is missing. Add a line here whenever the app learns something new.
+window.FEATURES = [
+  { name: "Shelf", page: "shelf", about: "A place for files on their way somewhere.", items: [
+    "Drop files, images, links or text on the notch", "Drag them out later, one by one or all at once", "Hold Option to move instead of copy", "Send with AirDrop",
+    "Combine PDFs and images into one PDF", "Zip a selection", "Group files that belong together", "Pin files so they stay", "Preview with Quick Look",
+    "Collect new screenshots and screen recordings by itself"] },
+  { name: "Now playing", page: "media", about: "Whatever is playing, with controls.", items: [
+    "Works with Apple Music, Spotify and YouTube", "Artwork and moving bars beside the closed notch", "Full player with seeking and volume", "A banner when the track changes", "Choose the speakers or headphones",
+    "Like songs on Spotify", "Steps aside while you watch the video"] },
+  { name: "Dashboard", page: "dashboard", about: "Your day on one page.", items: [
+    "15 kinds of widgets, up to eight at a time", "Profiles for work, home and focus", "Weather for your city", "Next events from Calendar", "A greeting with your name", "A new quote every day", "Launch your favourite apps", "See how much of the working day is left"] },
+  { name: "Clipboard", page: "clipboard", about: "Everything you copied lately.", items: ["Text, links and images", "Search the history", "Pin what you reuse", "Leaves out passwords that apps mark as private"] },
+  { name: "Timer", page: "timer", about: "Focus, breaks and laps.", items: ["Timer you set by typing or scrolling", "Pomodoro with short and long breaks", "Countdown beside the closed notch", "Stopwatch with laps", "A sound and a notification at the end"] },
+  { name: "World clock", page: "world", about: "The time where your people are.", items: ["As many cities as you like", "Drag a ruler to see another hour everywhere", "Next sunrise or sunset"] },
+  { name: "Currency", page: "currency", about: "One amount, many currencies.", items: ["Convert into several currencies at once", "Type sums, not only numbers", "Daily reference rates"] },
+  { name: "Color picker", page: "color", about: "Any color on the screen.", items: ["Pick from anywhere", "Copy as HEX, RGB, HSL or SwiftUI", "Keeps the last 24 colors"] },
+  { name: "Calculator", page: "calculator", about: "Sums without another window.", items: ["Keypad and keyboard", "Percentages and brackets", "Earlier results a click away"] },
+  { name: "Countdown", page: "countdown", about: "Days until the big day.", items: ["Days, hours, minutes and seconds, ticking", "Birthdays that come back every year", "Counts up from days that have passed"] },
+  { name: "Teleprompter", page: "teleprompter", about: "Read under the camera.", items: ["Drop a text, PDF or Word file", "Lines that move up or down, the current one lit", "Compact: one moving line under the camera", "Speed from 40 to 400 words a minute"] },
+  { name: "Zen", page: "zen", about: "A minute to breathe.", items: ["Breathe with a circle for 1, 2 or 3 minutes", "A kind line to read with every breath"] },
+  { name: "Darts", page: "darts", about: "Let off steam, softly.", items: ["Aim across, aim down, set the power", "Six characters with a name tag of your choice", "Your own photo on the board"] },
+  { name: "Quick actions", page: "actions", about: "Small jobs, one click.", items: ["Light or dark mode", "Keyboard light", "Mute the microphone", "Empty the Trash", "Eject all disks", "Show hidden files", "Hide desktop icons", "Lock the screen", "Turn off the display", "Start the screen saver"] },
+  { name: "To-dos", page: "todo", about: "What is left to do.", items: ["A simple list of its own", "Or one of your Reminders lists", "Due dates, with a banner when one comes"] },
+  { name: "Notes", page: "notes", about: "Open and type.", items: ["Notes that save themselves", "Bring back a note you deleted"] },
+  { name: "Mirror", page: "mirror", about: "Check your hair before the call.", items: ["Camera preview, on only while you look", "Take a photo straight to the shelf"] },
+  { name: "System stats", page: "stats", about: "How your Mac is doing.", items: ["CPU, with the busiest apps", "GPU", "Memory and swap", "Disk space, with a warning when it is nearly full", "Network speed", "Battery health, power and cycles", "Two minutes of history in charts"] },
+  { name: "Devices", page: "devices", about: "Everything on Bluetooth.", items: ["A card for each paired device", "Batteries of AirPods, their case, mouse and keyboard"] },
+  { name: "Sound", page: "sound", about: "Quiet browser, loud music.", items: ["A volume for every app", "The Mac’s volume and output in one place"] },
+  { name: "Screen time", page: "screen", about: "Where the hours went.", items: ["Time in each app, by hour, day and week", "Counted and kept only on your Mac"] },
+  { name: "Claude Code", page: "claude", about: "For people who code with Claude.", items: ["See your sessions as they work", "Allow or deny a permission from the notch", "A banner when Claude is done or needs you"] },
+  { name: "Pixel pet", page: "pet", about: "Someone small to look after.", items: ["A cat, a dog or a dino with a name", "Food, mood and energy", "Tells you when a focus session ends", "Jump", "2048", "Blocks", "Minesweeper"] },
+  { name: "Typing practice", page: "typing", about: "Get faster, word by word.", items: ["Tests by time or by words", "Punctuation and numbers if you want them", "Speed, accuracy and a chart", "A best score for each test"] },
+  { name: "Tools", page: "tools", about: "One icon for the rest.", items: ["Put any page behind one icon", "Show tools as tabs or tiles"] },
+  { name: "The notch itself", about: "It fits the way you work.", items: [
+    "Opens on hover, click, swipe or a shortcut", "Pages at the top, below or on the left", "Reorder pages, or hide them", "Swipe between pages with two fingers", "Pin it open", "Glass background with a transparency slider", "Works on every display",
+    "Banner when you plug in or run low", "Banner when AirPods connect", "Reminder before a meeting, with a Join button", "Volume and brightness in the notch", "Lock the keyboard to clean it", "Updates itself, unless you switch that off", "Reads well with VoiceOver"] },
+];

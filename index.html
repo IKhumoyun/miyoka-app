@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Miyoka for Mac</title>
+<meta name="description" content="Miyoka turns the notch of your MacBook into a shelf, a player, a timer and many more small tools. Free. Try it right on this page.">
+<meta property="og:title" content="Miyoka: your MacBook’s notch, put to work">
+<meta property="og:description" content="A shelf for files, music controls, timers, a teleprompter, a pixel pet and more, one hover away. Free for macOS 14 and later.">
+<meta property="og:image" content="https://ikhumoyun.github.io/miyoka-app/img/dashboard.webp">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="demo/demo.css">
+</head>
+<body>
+
+<!-- The working notch, a copy of the app's (demo/). It stays at the top edge, as on a Mac. -->
+<div id="notch" class="open" role="region" aria-label="Miyoka, to try">
+  <button id="ears" aria-label="Open the notch"></button>
+  <div id="inside">
+    <div id="hd"><div id="tabs" role="tablist" aria-label="Pages of the notch"></div><span id="title"></span><div id="side"></div></div>
+    <div id="bar"></div>
+    <div id="page"></div>
+  </div>
+</div>
+
+<header class="hero">
+  <nav aria-label="Page">
+    <a class="brand" href="#top"><img src="icon.svg" alt="" width="19" height="19">Miyoka</a>
+    <span class="links"><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#questions">Help</a></span>
+    <time id="clock"></time>
+  </nav>
+
+  <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc3e6"/><stop offset=".6" stop-color="#c9ecec"/><stop offset="1" stop-color="#ffe9b0"/></linearGradient>
+      <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ccfc9"/><stop offset="1" stop-color="#b4ded0"/></linearGradient>
+      <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f9f95"/><stop offset="1" stop-color="#5bb3a0"/></linearGradient>
+      <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16665f"/><stop offset="1" stop-color="#0f3f3c"/></linearGradient>
+    </defs>
+    <rect width="1440" height="900" fill="url(#sky)"/>
+    <circle cx="1130" cy="560" r="74" fill="#fff3c9"/><circle cx="1130" cy="560" r="54" fill="#ffd25e"/>
+    <path d="M0 690 C140 610 250 640 380 600 S640 540 790 620 1010 640 1130 610 1330 590 1440 640 V900 H0Z" fill="url(#far)"/>
+    <path d="M0 760 C180 690 330 740 500 700 S800 660 960 730 1250 730 1440 690 V900 H0Z" fill="url(#mid)"/>
+    <path d="M500 700 C640 672 760 668 850 690 C760 700 700 740 560 760 C530 740 520 720 500 700Z" fill="#7fc9b4" opacity=".55"/>
+    <path d="M0 840 C200 770 420 800 640 810 S1080 770 1440 800 V900 H0Z" fill="url(#near)"/>
+  </svg>
+
+  <div id="top" class="pitch">
+    <h1>Your MacBook’s notch, put to work</h1>
+    <div class="talk">
+      <button id="miyoka" aria-label="Pet Miyoka the cat"><canvas class="cat" data-pet="cat" data-ink="#0f3f3c" data-pose="stand" width="16" height="15"></canvas></button>
+      <div class="bubble">
+        <p id="say-miyoka" aria-live="polite">Hey, I’m Miyoka! I live inside your notch, and my home can help you get more done. Want to look around?</p>
+        <div class="choose"><button id="next">Show me around</button><button id="skip" hidden>Stop tour</button><span id="steps"></span></div>
+      </div>
+    </div>
+  </div>
+  <div id="desk" aria-label="Files to drag into the notch"></div>
+  <div id="settings" role="dialog" aria-label="Settings of the notch" hidden>
+    <aside><div class="lights drag"><button id="sclose" aria-label="Close Settings">×</button><i></i><i></i></div><div id="panes"></div></aside>
+    <main><h2 id="ptitle" class="drag">General</h2><div id="pane"></div></main>
+  </div>
+</header>
+
+<main>
+  <section class="numbers band" aria-label="In numbers">
+    <div><b data-count="features"></b><span>features, listed below one by one</span></div>
+    <div><b data-count="pages"></b><span>pages in the notch, each with a switch to hide it</span></div>
+    <div><b>0</b><span>accounts to create and ads to look at</span></div>
+    <div><b>Free</b><span>for macOS 14 or later, on Apple silicon and Intel</span></div>
+  </section>
+
+  <section id="look" class="band">
+    <h2>Open it, glance, get back to work</h2>
+    <div class="shots">
+      <figure class="wide"><div class="stage s1"><img src="img/dashboard.webp" alt="The Dashboard page: clock, weather, now playing and to-dos in the open notch" loading="lazy"></div>
+        <figcaption><h3>A page for your day</h3><p>Pick the widgets that matter and keep a different set for work, home and focus. It says good morning, too.</p></figcaption></figure>
+      <figure><div class="stage s2"><img src="img/media.webp" alt="The player in the open notch, with artwork, a seek bar and volume" loading="lazy"></div>
+        <figcaption><h3>Music without the window</h3><p>Artwork and bars sit beside the camera while something plays. Hover for the full player.</p></figcaption></figure>
+      <figure><div class="stage s3"><img src="img/stats.webp" alt="System stats: CPU, GPU, memory, swap, disk, network, battery and devices" loading="lazy"></div>
+        <figcaption><h3>Know why the fan is on</h3><p>Click any figure for its chart and the apps behind it. It measures only while you look.</p></figcaption></figure>
+      <figure><div class="stage s4"><img src="img/actions.webp" alt="Quick actions: dark mode, keyboard light, microphone, Trash, disks and more" loading="lazy"></div>
+        <figcaption><h3>Ten chores, one click each</h3><p>Dark mode, microphone, Trash, disks, hidden files. No digging in System Settings.</p></figcaption></figure>
+      <figure><div class="stage s5"><img src="img/pet.webp" alt="A pixel cat asking to play, with food, mood and energy" loading="lazy"></div>
+        <figcaption><h3>Miyoka minds your breaks</h3><p>She runs while you focus and jumps up when time is out. Feed her, play four small games together, or choose a dog or a dino and name them yourself.</p></figcaption></figure>
+      <figure><div class="stage s6"><img src="img/notes.webp" alt="Quick notes: a list of notes beside the open one" loading="lazy"></div>
+        <figcaption><h3>Notes before you forget</h3><p>Open the notch and type. It saves itself, on your Mac.</p></figcaption></figure>
+      <figure><div class="stage s7"><img src="img/claude.webp" alt="A Claude Code permission request with Allow and Deny buttons" loading="lazy"></div>
+        <figcaption><h3>Answer Claude from the notch</h3><p>Coding with Claude Code? Read the command and allow or deny it without leaving your editor.</p></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="features" class="band deep">
+    <div class="split"><h2>All <span data-count="features"></span> features</h2>
+      <label>Find one<input id="find" type="search" placeholder="AirDrop, battery, pet…" autocomplete="off"></label></div>
+    <p id="found" role="status"></p>
+    <div id="list"></div>
+  </section>
+
+  <section id="privacy" class="band">
+    <h2>What’s yours stays on your Mac</h2>
+    <div class="columns">
+      <div><h3>Kept only on your Mac</h3><p>Files on the shelf, notes, to-dos, clipboard history, screen time, scripts and photos. There is no account and no server of ours.</p></div>
+      <div><h3>Off until you say so</h3><p>Clipboard history, screen time, weather and Claude Code start switched off. The camera runs only while the mirror is open.</p></div>
+      <div><h3>What uses the internet</h3><p>Weather asks Open-Meteo about your city. Currency gets rates from Frankfurter; your amounts are never sent. Spotify likes work only if you connect Spotify. To find new versions, Miyoka asks GitHub; you can switch that off.</p></div>
+    </div>
+  </section>
+
+  <section id="questions" class="band ask">
+    <h2>Before you install</h2>
+    <div>
+      <details open><summary>My Mac says it can’t open Miyoka. What now?</summary><p>Miyoka is not registered with Apple yet, so macOS stops it the first time. Open <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. You do this once.</p></details>
+      <details><summary>Which Macs does it work on?</summary><p>Any Mac with macOS 14 Sonoma or later, Apple silicon or Intel. It is made for MacBooks with a notch.</p></details>
+      <details><summary>Will it drain my battery?</summary><p>It is built not to. Stats, screen lists and the camera work only while their page is open, and animations rest when the display sleeps.</p></details>
+      <details><summary>It has too much. Can I make it smaller?</summary><p>Yes. New installs begin with a handful of pages. Turn others on in Settings → Tabs, drag them into your order, or put the rare ones behind one Tools icon.</p></details>
+      <details><summary>How do I get a new version?</summary><p>Miyoka updates itself. It looks for a new version every few hours and installs it when you quit or leave the Mac idle. You can check yourself, or switch this off, in Settings → General.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="band"><p><b>Miyoka</b> <span id="version"></span></p><p>© 2026 Khumoyun Inoyatov. Free to use, at home and at work.</p><p>Media detection uses mediaremote-adapter (BSD-3-Clause). Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>. The notch above is a copy of the app made for this page: its songs, apps and figures are made up, and what you type stays in your browser. Mac and MacBook are trademarks of Apple Inc.</p></footer>
+
+<div id="cover" hidden></div>
+<div id="toast" role="status"></div>
+<div id="buddy"><button aria-label="Hear what Miyoka says"><canvas class="cat" data-pet="cat" data-ink="#0f3f3c" data-pose="stand" width="16" height="15"></canvas></button><p></p></div>
+
+<button id="download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg>Download for Mac</button>
+
+<dialog id="coffee" aria-labelledby="coffee-title">
+  <form method="dialog"><button class="x" aria-label="Close">×</button></form>
+  <svg class="cup" viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="74" cy="108" rx="58" ry="8" fill="#0f3f3c" opacity=".18"/><path d="M112 48h12a18 18 0 0 1 0 36h-14" fill="none" stroke="#e4482b" stroke-width="9"/><path d="M28 40h90v28a36 36 0 0 1-36 36H64a36 36 0 0 1-36-36Z" fill="#ff5f3d"/><path d="M98 40h20v28a36 36 0 0 1-36 36h-6c14-6 22-20 22-36Z" fill="#e4482b"/><ellipse cx="73" cy="40" rx="45" ry="9" fill="#ffd9c9"/><ellipse cx="73" cy="41" rx="38" ry="6" fill="#6b3a25"/><path class="steam" d="M58 26c-6-8 6-10 0-20M76 26c-6-8 6-10 0-20M94 26c-6-8 6-10 0-20" fill="none" stroke="#9cc9c4" stroke-width="4" stroke-linecap="round"/></svg>
+  <div id="ask-step"><h2 id="coffee-title">Buy the author a coffee?</h2>
+    <p>Miyoka is free. If it saves you a few clicks a day, a coffee is a kind way to say thanks. The download is yours either way.</p>
+    <a id="buy" class="main" target="_blank" rel="noopener">Buy a coffee</a>
+    <button id="later">Not now, just download</button></div>
+  <div id="link-step" hidden><h2 id="thanks">Here is your download</h2>
+    <a id="file" class="main" download>Download Miyoka</a>
+    <ol><li>Open the file and drag Miyoka into Applications.</li><li>Open Miyoka. macOS will stop it the first time.</li><li>In System Settings → Privacy &amp; Security, click <b>Open Anyway</b>.</li></ol></div>
+</dialog>
+
+<script src="features.js"></script>
+<script src="release.js"></script>
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script src="demo/icons.js"></script>
+<script src="demo/cat.js"></script>
+<script src="demo/core.js"></script>
+<script src="demo/pages.js"></script>
+<script src="demo/tools.js"></script>
+<script src="demo/games.js"></script>
+<script src="demo/settings.js"></script>
+<script src="demo/start.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>
