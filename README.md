@@ -7,7 +7,7 @@
 **Your MacBook’s notch, put to work.**<br>
 A shelf for files, music controls, timers, notes, a teleprompter, many small tools and a pixel cat, one hover away.
 
-### [Download Miyoka 1.8.0](https://github.com/IKhumoyun/miyoka-app/raw/v1.8.0/Miyoka-1.8.0.dmg)
+### [Download Miyoka 1.8.1](https://github.com/IKhumoyun/miyoka-app/raw/v1.8.1/Miyoka-1.8.1.dmg)
 
 Free, for macOS 14 or later, on Apple silicon and Intel
 
@@ -15,8 +15,8 @@ Free, for macOS 14 or later, on Apple silicon and Intel
 
 <a href="https://ikhumoyun.github.io/miyoka-app/miyoka.mp4"><img src="images/film.webp" width="800" alt="Play the film: the notch of a MacBook, open on the Dashboard"></a>
 
-**[▶ Meet Miyoka in a minute](https://ikhumoyun.github.io/miyoka-app/miyoka.mp4)**<br>
-Files, music, a timer, a teleprompter and a cat who wants to play. There is music too, so mind your volume.
+**[▶ A day with Miyoka](https://ikhumoyun.github.io/miyoka-app/miyoka.mp4)**<br>
+Files, music with lyrics, a timer, a teleprompter, and a cat who joins in with all of it. There is music too, so mind your volume.
 
 </div>
 
@@ -281,7 +281,7 @@ Click a line to see what is in it.
 
 ## Install
 
-1. [Download Miyoka](https://github.com/IKhumoyun/miyoka-app/raw/v1.8.0/Miyoka-1.8.0.dmg), open the file and drag Miyoka into Applications.
+1. [Download Miyoka](https://github.com/IKhumoyun/miyoka-app/raw/v1.8.1/Miyoka-1.8.1.dmg), open the file and drag Miyoka into Applications.
 2. Open Miyoka. macOS stops it the first time.
 3. In System Settings → Privacy & Security, click **Open Anyway**. [Every step is below.](#if-your-mac-wont-open-miyoka)
 
@@ -298,6 +298,8 @@ macOS may say **“Miyoka” Not Opened**, or that Apple could not verify it is 
 
 **Open Anyway isn't there?** Drag Miyoka into Applications, open it from there, then look again. The button stays for about an hour after you try to open the app.
 
+**It stopped opening after an update?** Delete Miyoka from Applications, download it again from this page and drag it into Applications. If macOS stops it, allow it with the four steps above. Your notes and settings stay.
+
 **It says Miyoka is damaged?** Don't allow it. Delete that copy and download it again from this page. If it still says so, tell us on [Telegram](https://t.me/khumoyun_codes) or [GitHub](https://github.com/IKhumoyun/miyoka-app/issues).
 
 **A Mac from work or school?** It may not allow apps like this. Ask the person who looks after it.
@@ -308,7 +310,7 @@ Do this only for a copy you downloaded from [github.com/IKhumoyun/miyoka-app](ht
 
 - **Kept only on your Mac.** Files on the shelf, notes, to-dos, clipboard history, screen time, scripts and photos. There is no account and no server of ours.
 - **Off until you say so.** Clipboard history, screen time, weather, lyrics and Claude Code start switched off. The camera runs only while the mirror is open.
-- **What uses the internet.** Weather asks Open-Meteo about your city. Currency gets rates from Frankfurter; your amounts are never sent. Lyrics come from LRCLIB, which gets the title, artist and length of a song while its lyrics are open. Spotify likes work only if you connect Spotify. To find new versions, Miyoka asks GitHub; you can switch that off. Miyoka sends no feedback or crash reports: it copies your message, and you post it on Telegram or GitHub yourself.
+- **What uses the internet.** Weather asks Open-Meteo about your city. Currency gets rates from Frankfurter; your amounts are never sent. Lyrics come from LRCLIB, which gets the title, artist and length of a song while its lyrics are open. Spotify likes work only if you connect Spotify. To find new versions, Miyoka asks GitHub; you can switch that off. Miyoka sends no feedback or crash reports: it copies your message, and you post it on Telegram or GitHub yourself. The app counts nothing about you. The website counts visits and downloads with GoatCounter, without cookies.
 
 ## Questions
 
@@ -318,9 +320,10 @@ Do this only for a copy you downloaded from [github.com/IKhumoyun/miyoka-app](ht
 <details><summary><b>How do I get a new version?</b></summary><p>Miyoka updates itself. It looks for a new version every few hours and installs it when you quit or leave the Mac idle. You can check yourself, or switch this off, in Settings → General. <a href="https://ikhumoyun.github.io/miyoka-app/changes.html">See what each version brought.</a></p></details>
 <details><summary><b>I found a bug, or I have an idea. Where do I tell you?</b></summary><p>In Miyoka, open Settings → Send Feedback. It copies your message and opens the <a href="https://t.me/khumoyun_codes">author’s Telegram channel</a>. If you prefer GitHub, <a href="https://github.com/IKhumoyun/miyoka-app/issues">post it there</a>.</p></details>
 
-## New in 1.8.0
+## New in 1.8.1
 
-- **Lyrics.** Press the speech bubble in the player and read along: the line being sung lights up, and a click on a line goes there. Songs nobody has timed show their words to scroll. The lyrics come from LRCLIB, a free library, which receives the title, artist and length of the song only while the lyrics are open. Off until you turn them on.
+- **Opening again after an update.** If the old copy is still closing when the new one starts, the new one now waits for it instead of giving up.
+- **Tab names stay whole.** The name under the first tab was cut off by the edge of the notch.
 
 [Every version](CHANGELOG.md)
 

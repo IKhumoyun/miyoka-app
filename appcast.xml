@@ -3,13 +3,13 @@
   <channel>
     <title>Miyoka</title>
     <item>
-      <title>1.8.0</title>
-      <pubDate>Fri, 25 Dec 2026 20:36:06 -0000</pubDate>
-      <sparkle:version>38</sparkle:version>
-      <sparkle:shortVersionString>1.8.0</sparkle:shortVersionString>
+      <title>1.8.1</title>
+      <pubDate>Fri, 25 Dec 2026 22:00:21 -0000</pubDate>
+      <sparkle:version>39</sparkle:version>
+      <sparkle:shortVersionString>1.8.1</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<ul><li><b>Lyrics.</b> Press the speech bubble in the player and read along: the line being sung lights up, and a click on a line goes there. Songs nobody has timed show their words to scroll. The lyrics come from LRCLIB, a free library, which receives the title, artist and length of the song only while the lyrics are open. Off until you turn them on.</li></ul>]]></description>
-      <enclosure url="https://github.com/IKhumoyun/miyoka-app/raw/v1.8.0/Miyoka-1.8.0.dmg" type="application/octet-stream" sparkle:edSignature="DQ2DvYFgxJ/ROIEU1p0KyZjO6IPmJinwXGP+Qq+xLGnc3Ib6NpDfbMiFqtHBMqkX3qPJASJV+4bR5YeI3KpEDw==" length="11654563"/>
+      <description><![CDATA[<ul><li><b>Opening again after an update.</b> If the old copy is still closing when the new one starts, the new one now waits for it instead of giving up.</li><li><b>Tab names stay whole.</b> The name under the first tab was cut off by the edge of the notch.</li></ul>]]></description>
+      <enclosure url="https://github.com/IKhumoyun/miyoka-app/raw/v1.8.1/Miyoka-1.8.1.dmg" type="application/octet-stream" sparkle:edSignature="RuEl4vlvRZon+mi/GKgFX3f1djze7mH/klFgnmRmBq7jyPNW8QEAuCBbRVSYImbMPabccE7Fm7W+GHqfCft1CA==" length="11658891"/>
     </item>
   </channel>
 </rss>

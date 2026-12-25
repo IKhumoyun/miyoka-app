@@ -1,5 +1,10 @@
 # What’s new in Miyoka
 
+## 1.8.1 · 26 December 2026
+
+- **Opening again after an update.** If the old copy is still closing when the new one starts, the new one now waits for it instead of giving up.
+- **Tab names stay whole.** The name under the first tab was cut off by the edge of the notch.
+
 ## 1.8.0 · 26 December 2026
 
 - **Lyrics.** Press the speech bubble in the player and read along: the line being sung lights up, and a click on a line goes there. Songs nobody has timed show their words to scroll. The lyrics come from LRCLIB, a free library, which receives the title, artist and length of the song only while the lyrics are open. Off until you turn them on.
