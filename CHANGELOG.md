@@ -1,5 +1,11 @@
 # What’s new in Miyoka
 
+## 1.9.0 · 26 December 2026
+
+- **Miyoka opens again.** If a timer was running, paused or finished when Miyoka closed or updated, it crashed at every start after that. If yours no longer opens, download it once more from the website; your notes and settings are still there.
+- **Your pet reminds you of your dates.** The day before and on the day, in the morning, it brings each date from Countdown to the notch. Each date can leave out either, and Settings → Countdown turns them all off.
+- **A missed timer comes back.** If you miss the end of a focus session, a break or a timer, the message returns every 5 minutes without a sound until you answer it, for up to an hour. It waits while you are away. Settings → Timer sets how often, or never.
+
 ## 1.8.1 · 26 December 2026
 
 - **Opening again after an update.** If the old copy is still closing when the new one starts, the new one now waits for it instead of giving up.

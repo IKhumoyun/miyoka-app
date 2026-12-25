@@ -7,7 +7,7 @@
 **Your MacBook’s notch, put to work.**<br>
 A shelf for files, music controls, timers, notes, a teleprompter, many small tools and a pixel cat, one hover away.
 
-### [Download Miyoka 1.8.1](https://github.com/IKhumoyun/miyoka-app/raw/v1.8.1/Miyoka-1.8.1.dmg)
+### [Download Miyoka 1.9.0](https://github.com/IKhumoyun/miyoka-app/raw/v1.9.0/Miyoka-1.9.0.dmg)
 
 Free, for macOS 14 or later, on Apple silicon and Intel
 
@@ -37,7 +37,7 @@ Files, music with lyrics, a timer, a teleprompter, and a cat who joins in with a
 </tr>
 </table>
 
-## All 133 features
+## All 135 features
 
 Click a line to see what is in it.
 
@@ -94,6 +94,7 @@ Click a line to see what is in it.
 - Countdown beside the closed notch
 - Stopwatch with laps
 - A sound and a notification at the end
+- Comes back until you answer, if you miss the end
 
 </details>
 <details><summary><b>World clock</b> · The time where your people are.</summary>
@@ -129,6 +130,7 @@ Click a line to see what is in it.
 - Days, hours, minutes and seconds, ticking
 - Birthdays that come back every year
 - Counts up from days that have passed
+- Your pet reminds you the day before and on the day
 
 </details>
 <details><summary><b>Teleprompter</b> · Read under the camera.</summary>
@@ -281,7 +283,7 @@ Click a line to see what is in it.
 
 ## Install
 
-1. [Download Miyoka](https://github.com/IKhumoyun/miyoka-app/raw/v1.8.1/Miyoka-1.8.1.dmg), open the file and drag Miyoka into Applications.
+1. [Download Miyoka](https://github.com/IKhumoyun/miyoka-app/raw/v1.9.0/Miyoka-1.9.0.dmg), open the file and drag Miyoka into Applications.
 2. Open Miyoka. macOS stops it the first time.
 3. In System Settings → Privacy & Security, click **Open Anyway**. [Every step is below.](#if-your-mac-wont-open-miyoka)
 
@@ -320,10 +322,11 @@ Do this only for a copy you downloaded from [github.com/IKhumoyun/miyoka-app](ht
 <details><summary><b>How do I get a new version?</b></summary><p>Miyoka updates itself. It looks for a new version every few hours and installs it when you quit or leave the Mac idle. You can check yourself, or switch this off, in Settings → General. <a href="https://ikhumoyun.github.io/miyoka-app/changes.html">See what each version brought.</a></p></details>
 <details><summary><b>I found a bug, or I have an idea. Where do I tell you?</b></summary><p>In Miyoka, open Settings → Send Feedback. It copies your message and opens the <a href="https://t.me/khumoyun_codes">author’s Telegram channel</a>. If you prefer GitHub, <a href="https://github.com/IKhumoyun/miyoka-app/issues">post it there</a>.</p></details>
 
-## New in 1.8.1
+## New in 1.9.0
 
-- **Opening again after an update.** If the old copy is still closing when the new one starts, the new one now waits for it instead of giving up.
-- **Tab names stay whole.** The name under the first tab was cut off by the edge of the notch.
+- **Miyoka opens again.** If a timer was running, paused or finished when Miyoka closed or updated, it crashed at every start after that. If yours no longer opens, download it once more from the website; your notes and settings are still there.
+- **Your pet reminds you of your dates.** The day before and on the day, in the morning, it brings each date from Countdown to the notch. Each date can leave out either, and Settings → Countdown turns them all off.
+- **A missed timer comes back.** If you miss the end of a focus session, a break or a timer, the message returns every 5 minutes without a sound until you answer it, for up to an hour. It waits while you are away. Settings → Timer sets how often, or never.
 
 [Every version](CHANGELOG.md)
 
