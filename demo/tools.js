@@ -32,7 +32,7 @@ D.page("timer", { phone: 90, draw(p) {
   const sto = T.mode === "stopwatch", e = D.elapsed(), left = sto ? e % 60 / 60 * 100 : T.left / T.total * 100, big = $(".cd1"), text = sto ? sw(e) : D.clock(T.left);
   if (big.textContent !== text) big.textContent = text;
   $(".rn .v").setAttribute("stroke-dashoffset", 100 - left); const lv = $(".ra .lv b"); if (lv) lv.style.width = 100 - left + "%";
-  const cat = $("#page .cat"), go = !sto && T.on, rest = T.mode === "pomodoro" && PH[T.phase] !== "F"; cat.hidden = !S.show.pet;
+  const cat = $("#page .cat"), go = !sto && T.on, rest = T.mode === "pomodoro" && PH[T.phase] !== "F"; cat.hidden = !D.company();
   cat.dataset.pose = T.done ? "alert" : go ? (rest ? "sleep" : "run") : "stand";
   const room = 60, x = go && !rest && !matchMedia("(prefers-reduced-motion:reduce)").matches ? (t * 24) % (room * 2) : room; cat.style.transform = `translateX(${x < room ? x : room * 2 - x}px)${x > room ? " scaleX(-1)" : ""}`;
 }, key(e) { if (e.key === " ") { $("#page .b.p").click(); return true; } } });
@@ -157,12 +157,12 @@ D.page("teleprompter", { get bare() { return tp.on && tp.as === "compact"; }, h:
 }, key(e) { if (!tp.on) return false; const k = { " ": () => { tp.run = !tp.run; D.draw(); }, ArrowUp: () => { tp.wpm = Math.min(400, tp.wpm + 10); D.draw(); }, ArrowDown: () => { tp.wpm = Math.max(40, tp.wpm - 10); D.draw(); }, ArrowLeft: () => { tp.at = Math.max(0, tp.at - tp.wpm / 12); }, ArrowRight: () => { tp.at += tp.wpm / 12; }, Enter: () => { tp.at = 0; }, Escape: () => { tp.on = tp.run = false; D.refresh(); } }[e.key]; if (k) { k(); return true; } } });
 
 /* Zen */
-const KIND = ["You are here, and that is enough.", "Nothing needs you for this one minute.", "Let your shoulders drop.", "You have come through hard days before.", "One breath, then one step.", "Be as kind to yourself as to a friend."], zen = st.zen = { from: 0, done: false };
+const KIND = ["You are here, and that is enough.", "Nothing needs you for this one minute.", "Let your shoulders drop.", "You have come through hard days before.", "One breath, then one step.", "Be as kind to yourself as to a friend."], zen = st.zen = { from: 0, done: false, times: 0 };
 D.page("zen", { h: 314, phone: 0, leave() { zen.from = 0; zen.done = false; }, draw(p) {
-  p.innerHTML = `<div class="ze"><div class="br"><i></i><i></i><i></i><span id="bw">${icon("zen", 26)}</span></div><p id="kd">${zen.done ? "Carry this calm with you." : zen.from ? KIND[0] : S.minutes === 1 ? "Take a minute for yourself." : `Take ${S.minutes} minutes for yourself.`}</p></div>` + foot(`<span id="zl">Longer out than in: that is what calms</span>`, zen.from ? btn("go", "End", "x") : btn("go", zen.done ? "Again" : "Begin", "zen", "p"));
+  p.innerHTML = `<div class="ze"><div class="br"><i></i><i></i><i></i><span id="bw">${icon("zen", 26)}</span></div><div><p id="kd">${zen.done ? "Carry this calm with you." : zen.from ? KIND[0] : S.minutes === 1 ? "Take a minute for yourself." : `Take ${S.minutes} minutes for yourself.`}</p>${D.friend(zen.done ? "sleep" : "stand", 3, "id=zc")}</div></div>` + foot(`<span id="zl">Longer out than in: that is what calms</span>`, zen.from ? btn("go", "End", "x") : btn("go", zen.done ? "Again" : "Begin", "zen", "p"));
   on(p, "[data-b]", () => { zen.from = zen.from ? 0 : performance.now(); zen.done = false; D.draw(); });
 }, tick() {
-  let part = .28; if (zen.from) { const t = (performance.now() - zen.from) / 1000, s = t % 10, left = S.minutes * 60 - t; if (left <= 0) { zen.from = 0; zen.done = true; return D.draw(); } const inn = s < 4, x = inn ? s / 4 : 1 - (s - 4) / 6; part = .28 + .72 * (1 - Math.cos(Math.PI * x)) / 2; const h = `<b>${inn ? "Inhale" : "Exhale"}</b><small>${Math.ceil(inn ? 4 - s : 10 - s)}</small>`, w = $("#bw"); if (w.innerHTML !== h) w.innerHTML = h; $("#zl").textContent = D.clock(left) + " left"; const line = KIND[Math.floor(t / 10) % KIND.length], k = $("#kd"); if (k.textContent !== line) k.textContent = line; }
+  let part = .28; if (zen.from) { const t = (performance.now() - zen.from) / 1000, s = t % 10, left = S.minutes * 60 - t; if (left <= 0) { zen.from = 0; zen.done = true; D.earn("zen" + zen.times++, 5); return D.draw(); } const inn = s < 4, x = inn ? s / 4 : 1 - (s - 4) / 6; part = .28 + .72 * (1 - Math.cos(Math.PI * x)) / 2; const h = `<b>${inn ? "Inhale" : "Exhale"}</b><small>${Math.ceil(inn ? 4 - s : 10 - s)}</small>`, w = $("#bw"); if (w.innerHTML !== h) w.innerHTML = h; $("#zl").textContent = D.clock(left) + " left"; const line = KIND[Math.floor(t / 10) % KIND.length], k = $("#kd"); if (k.textContent !== line) k.textContent = line; const pet = $("#zc"); if (pet) { pet.dataset.pose = left < S.minutes * 30 ? "sleep" : "stand"; pet.style.scale = `1 ${.94 + .08 * part}`; } }
   document.querySelectorAll(".br i").forEach((el, i) => { el.style.scale = (.42 + .58 * part) * [.97, .8, .63][i]; });
 } });
 

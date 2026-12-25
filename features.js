@@ -10,7 +10,7 @@ window.FEATURES = [
     "Works with Apple Music, Spotify and YouTube", "Artwork and moving bars beside the closed notch", "Full player with seeking and volume", "A banner when the track changes", "Choose the speakers or headphones",
     "Like songs on Spotify", "Steps aside while you watch the video"] },
   { name: "Dashboard", page: "dashboard", about: "Your day on one page.", items: [
-    "15 kinds of widgets, up to eight at a time", "Profiles for work, home and focus", "Weather for your city", "Next events from Calendar", "A greeting with your name", "A new quote every day", "Launch your favourite apps", "See how much of the working day is left"] },
+    "16 kinds of widgets, up to eight at a time", "Profiles for work, home and focus", "Weather for your city", "Next events from Calendar", "A greeting with your name", "A new quote every day", "Launch your favourite apps", "See how much of the working day is left"] },
   { name: "Clipboard", page: "clipboard", about: "Everything you copied lately.", items: ["Text, links and images", "Search the history", "Pin what you reuse", "Leaves out passwords that apps mark as private"] },
   { name: "Timer", page: "timer", about: "Focus, breaks and laps.", items: ["Timer you set by typing or scrolling", "Pomodoro with short and long breaks", "Countdown beside the closed notch", "Stopwatch with laps", "A sound and a notification at the end"] },
   { name: "World clock", page: "world", about: "The time where your people are.", items: ["As many cities as you like", "Drag a ruler to see another hour everywhere", "Next sunrise or sunset"] },
@@ -30,7 +30,7 @@ window.FEATURES = [
   { name: "Sound", page: "sound", about: "Quiet browser, loud music.", items: ["A volume for every app", "The Mac’s volume and output in one place"] },
   { name: "Screen time", page: "screen", about: "Where the hours went.", items: ["Time in each app, by hour, day and week", "Counted and kept only on your Mac"] },
   { name: "Claude Code", page: "claude", about: "For people who code with Claude.", items: ["See your sessions as they work", "Allow or deny a permission from the notch", "A banner when Claude is done or needs you"] },
-  { name: "Pixel pet", page: "pet", about: "Someone small to look after.", items: ["A cat, a dog or a dino with a name", "Food, mood and energy", "Tells you when a focus session ends", "Jump", "2048", "Blocks", "Minesweeper"] },
+  { name: "Pixel pet", page: "pet", about: "Someone small to look after.", items: ["A cat, a dog or a dino with a name", "Food, mood and energy", "Everywhere, only in its own tab, or off", "Sits beside the camera, nods to a new song and dozes when you are away", "Brings you the banners: a meeting, a to-do, a low battery", "Waits on empty pages", "Treats for games, focus sessions, to-dos, Zen and typing", "Earns a scarf, a cap and a crown", "Dresses up for December and its birthday", "Jump, faster and faster, with monsters to duck under", "2048", "Blocks", "Minesweeper"] },
   { name: "Typing practice", page: "typing", about: "Get faster, word by word.", items: ["Tests by time or by words", "Punctuation and numbers if you want them", "Speed, accuracy and a chart", "A best score for each test"] },
   { name: "Tools", page: "tools", about: "One icon for the rest.", items: ["Put any page behind one icon", "Show tools as tabs or tiles"] },
   { name: "The notch itself", about: "It fits the way you work.", items: [

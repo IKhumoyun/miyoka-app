@@ -19,12 +19,13 @@ D.desk = () => {
 document.addEventListener("dragover", e => { if (e.dataTransfer?.types.includes("Files")) { e.preventDefault(); D.open(true); if (D.current !== "shelf" && S.show.shelf) D.visit("shelf"); notch.classList.add("over"); } });
 document.addEventListener("drop", e => { if (!e.dataTransfer?.files.length) return; e.preventDefault(); notch.classList.remove("over"); if (!S.show.shelf) return; [...e.dataTransfer.files].slice(0, 12).forEach(f => D.keep({ n: f.name, c: "#5c9eff", k: (f.name.split(".").pop() || "").slice(0, 4).toUpperCase() })); D.refresh(); });
 
-let second = Date.now(), shown = "";
+let second = Date.now(), shown = "", heard = "";
 setInterval(() => {
   const now = Date.now(), dt = (now - second) / 1000, t = st.timer, m = st.music; second = now;
   if (t.on) { t.left = Math.max(0, t.left - dt); if (!t.left) D.timerEnds(); }
   if (m.on) { m.at += dt; if (m.at >= D.song()[3]) { D.skip(1); if (D.current === "media" || D.current === "dashboard") D.draw(); } }
   notch.classList.toggle("playing", m.on);
+  const song = m.on ? "song " + m.i : ""; if (song !== heard) { heard = song; if (song) { D.ears(); D.stir("nod", 5); } }
   const ear = t.on ? D.clock(t.left) : st.watch.on ? D.clock(Math.floor(D.elapsed())) : ""; if (ear !== shown) { shown = ear; D.ears(); }
 }, 200);
 const tell = () => { $("#clock").textContent = new Date().toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); };

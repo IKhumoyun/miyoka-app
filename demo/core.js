@@ -15,7 +15,7 @@ D.S = {
   tools: ["timer", "world", "currency", "color", "calculator", "countdown", "teleprompter", "zen", "darts", "mirror", "devices", "sound", "screen"], layout: "tabs", place: "top",
   hover: true, delay: .12, edge: true, drags: true, glass: false, clear: .5, pinned: false, dark: false,
   name: "Alex", greet: true, quote: true, weather: true, city: "London", dayStart: "09:00", dayEnd: "18:00", apps: ["Safari", "Mail", "Calendar", "Notes", "Messages", "Photos", "Music", "Settings"],
-  whenPaused: true, focus: 25, rest: 5, long: 15, bell: true, sun: true, minutes: 1, pet: "cat", petName: "Miyoka", format: "HEX", copies: true, record: true,
+  whenPaused: true, focus: 25, rest: 5, long: 15, bell: true, sun: true, minutes: 1, pet: "cat", petName: "Miyoka", petAt: "everywhere", beside: true, wears: "", season: true, format: "HEX", copies: true, record: true,
   figures: { cpu: true, gpu: true, memory: true, swap: true, disk: true, network: true, battery: true, devices: true }, every: 2, disconnected: true, claude: true, misc: {},
 };
 const S = D.S, pages = D.pages = {};
@@ -95,8 +95,10 @@ const atTop = () => scrollY < innerHeight * .35;
 D.open = on => { if (on === D.isOpen()) return; if (!on && (S.pinned || pages[current].holds?.())) return; notch.classList.toggle("open", on); if (on) { last = performance.now(); D.fit(); D.draw(); } D.ears(); };
 D.ears = () => {
   const { timer, watch, music } = D.st, t = timer.on ? D.clock(timer.left) : watch.on ? D.clock(Math.floor(D.elapsed())) : "";
-  $("#ears").innerHTML = `${music.on || S.whenPaused ? '<span class="art"></span>' : "<span></span>"}<span>${t ? `<b>${t}</b>` : music.on ? '<span class="bars"><i></i><i></i><i></i><i></i></span>' : ""}</span>`;
+  $("#ears").innerHTML = `<span class="lf">${music.on || S.whenPaused ? '<span class="art"></span>' : ""}${S.beside && !t ? D.friend("stand", 1.4, "data-still") : ""}</span><span>${t ? `<b>${t}</b>` : music.on ? '<span class="bars"><i></i><i></i><i></i><i></i></span>' : ""}</span>`;
 };
+// Beside the camera the pet moves for a moment, then stands still.
+D.stir = (pose, seconds = 2.5) => { clearTimeout(D.resting); const pet = () => $("#ears .cat"); if (pet()) { delete pet().dataset.still; pet().dataset.pose = pose; } D.resting = setTimeout(() => { if (pet()) { pet().dataset.still = ""; pet().dataset.pose = "stand"; } }, seconds * 1000); };
 let timer; const mouse = matchMedia("(hover:hover)").matches;
 if (mouse) {
   notch.onpointerenter = () => { clearTimeout(timer); if (S.hover) timer = setTimeout(() => D.open(true), S.delay * 1000); };

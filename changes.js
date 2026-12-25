@@ -1,6 +1,21 @@
 // Made by scripts/changelog.py from docs/CHANGELOG.md. Change that file, not this one.
 window.CHANGES = [
  {
+  "version": "1.6.0",
+  "date": "25 December 2026",
+  "changes": [
+   "**Your pet, all over the notch.** It runs in with the banners: jumps for a meeting or a to-do, comes along with the charger and nods off at a low battery. It waits on empty pages, runs while you practise typing, breathes with you in Zen and pants when the processor is busy.",
+   "**Beside the camera.** While the notch is closed your pet sits next to it, nods to a new song, gets ready to catch a file and dozes when you are away. It moves only for a moment, so it is easy on the battery, and it stays out of full screen apps.",
+   "**As much pet as you like.** Settings → Pet: Everywhere, Only in its own tab, or Off. The place beside the camera has a switch of its own.",
+   "**Real work earns treats.** To-dos you tick off, a Zen session and a new typing best now feed your pet, as focus sessions and games already do.",
+   "**Clothes.** A scarf after 7 days together, a cap after 30, and a crown for a best score in every game. In December and on its birthday it dresses up by itself, unless you switch that off.",
+   "**A pet widget for the Dashboard,** with how your pet feels and a button to feed it.",
+   "**2048 moves like the original.** Equal tiles slide together and the new one pops out of them, points float up from the score, and the last move can be seen before the game ends.",
+   "**Jump gets harder.** It keeps getting faster for as long as you last, and flying monsters come at you: hold ↓ to duck under them, or press it in the air to drop.",
+   "**Blocks looks the part.** A framed well with a grid, blocks with lit edges, boxes for the score, lines, level and next piece, an outline where a piece will land, and full rows that go out from the middle."
+  ]
+ },
+ {
   "version": "1.5.0",
   "date": "25 December 2026",
   "changes": [

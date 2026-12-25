@@ -44,25 +44,27 @@ const W = {
   devices: ["Devices", "devices", () => head("devices", "Devices") + [["AirPods", 100], ["MX Master 3S", 95], ["Keychron K1", 14]].map(([n, v]) => `<div class="ms"><span>${n}</span><b>${v}%</b>${level(v, v < 20 ? "#ff453a" : "#30d158")}</div>`).join("")],
   screen: ["Screen Time", "screen", () => head("screen", "Screen Time") + '<div class="n2">3h 36m</div><p class="dim">Usually 4h 17m a day</p>'],
   world: ["World Clock", "world", () => head("world", "World Clock") + D.cities.slice(0, 4).map(c => `<div class="ms"><span>${c.n}</span><b>${D.time(new Date(), c.z)}</b></div>`).join("")],
+  pet: ["Pet", "pet", () => { const c = st.care; return head("pet", esc(S.petName || D.PETS[S.pet]), "Day 1") + `<div class="petw">${D.friend(c.energy < 25 ? "sleep" : c.food < 25 ? "alert" : "stand", 2)}<p class="dim">${c.food < 25 ? "I’m hungry" : c.energy < 25 ? "I’m tired" : "I’m happy"}</p></div>` + btn("feed", "Feed", "fork"); }],
   currency: ["Currency", "currency", () => head("currency", "Currency") + D.rates().slice(0, 4).map(([c, v]) => `<div class="ms"><span>${c}</span><b>${v}</b></div>`).join("")],
 };
-const widgets = () => st.profiles[st.profile].w, rows = () => widgets().length > 4;
+// The pet's widget leaves with the pet.
+const widgets = () => st.profiles[st.profile].w.filter(w => w !== "pet" || D.company()), rows = () => widgets().length > 4;
 D.page("dashboard", { h: () => st.editing ? 314 : (rows() ? 314 : 210) + (S.greet ? 30 : 0), phone: 210,
   draw(p) {
     if (st.editing) return edit(p);
     p.innerHTML = (S.greet ? `<h4 class="hi">${esc(D.greeting())}</h4>` : "") + `<div class="wg sc">${widgets().map(w => `<section>${W[w][2]()}</section>`).join("")}</div>` +
       `<div class="foot"><div class="tl2">${st.profiles.map((f, i) => `<button data-p="${i}" aria-pressed="${i === st.profile}">${esc(f.n)}</button>`).join("")}</div><div class="r">${S.quote ? (([q, a]) => `<span class="cap qu">“${q}” ${a}</span>`)(QUOTES[Math.floor(Date.now() / 864e5) % QUOTES.length]) : ""}<button class="i" data-b="edit" aria-label="Arrange widgets">${icon("sliders", 13)}</button></div></div>`;
     on(p, "[data-p]", b => { st.profile = +b.dataset.p; D.refresh(); });
-    on(p, "[data-todo]", b => { st.todos[b.dataset.todo].done = true; D.refresh(); });
+    on(p, "[data-todo]", b => { const t = st.todos[b.dataset.todo]; t.done = true; D.earn(t, 3); D.refresh(); });
     on(p, "[data-m]", b => { +b.dataset.m ? D.skip(+b.dataset.m) : st.music.on = !st.music.on; D.ears(); D.draw(); });
     on(p, "[data-act]", b => { D.act(b.dataset.act); }); on(p, "[data-app]", b => D.toast(`Opens ${b.dataset.app} on your Mac`)); on(p, "[data-go]", b => D.visit(b.dataset.go));
-    on(p, "[data-b]", b => ({ edit: () => { st.editing = true; D.refresh(); }, timer: () => { D.toggleTimer(); D.draw(); }, note: () => { st.notes = [""]; D.visit("notes"); }, wx: () => { S.weather = true; D.draw(); } })[b.dataset.b]());
+    on(p, "[data-b]", b => ({ edit: () => { st.editing = true; D.refresh(); }, timer: () => { D.toggleTimer(); D.draw(); }, note: () => { st.notes = [""]; D.visit("notes"); }, feed: () => { const c = st.care; if (c.treats && c.food < 95) { c.treats--; c.food = Math.min(100, c.food + 25); } D.draw(); }, wx: () => { S.weather = true; D.draw(); } })[b.dataset.b]());
   },
   tick() { const el = $("[data-live=timer]"); if (el && st.timer.on) { el.textContent = D.clock(st.timer.left); el.nextElementSibling.firstChild.style.width = 100 - st.timer.left / st.timer.total * 100 + "%"; } },
 });
 function edit(p) {
   const f = st.profiles[st.profile];
-  p.innerHTML = `<div class="ed sc"><div class="g4">${f.w.map((w, i) => `<div class="wd" draggable="true" data-i="${i}">${icon(W[w][1], 13)}<b>${W[w][0]}</b><button data-x="${i}" aria-label="Remove ${W[w][0]}">${icon("x", 11)}</button></div>`).join("")}</div><p class="cap">Drag to arrange. Click one below to add it.</p><div class="g4">${Object.keys(W).filter(w => !f.w.includes(w)).map(w => `<button class="wo" data-add="${w}">${icon(W[w][1], 13)}<b>${W[w][0]}</b>${icon("plus", 11)}</button>`).join("")}</div></div>` +
+  p.innerHTML = `<div class="ed sc"><div class="g4">${f.w.map((w, i) => `<div class="wd" draggable="true" data-i="${i}">${icon(W[w][1], 13)}<b>${W[w][0]}</b><button data-x="${i}" aria-label="Remove ${W[w][0]}">${icon("x", 11)}</button></div>`).join("")}</div><p class="cap">Drag to arrange. Click one below to add it.</p><div class="g4">${Object.keys(W).filter(w => !f.w.includes(w) && (w !== "pet" || D.company())).map(w => `<button class="wo" data-add="${w}">${icon(W[w][1], 13)}<b>${W[w][0]}</b>${icon("plus", 11)}</button>`).join("")}</div></div>` +
     `<div class="foot"><div class="r"><input class="f" maxlength="14" value="${esc(f.n)}" aria-label="Profile name"><span class="cap">${f.w.length} of 8 widgets</span></div><div class="r"><button class="i" data-b="del" aria-label="Delete this profile" ${st.profiles.length < 2 ? "disabled" : ""}>${icon("trash", 14)}</button>${btn("new", "New Profile", "plus")}${btn("done", "Done", "", "p")}</div></div>`;
   let from;
   on(p, ".wd", el => { from = +el.dataset.i; }, "dragstart"); on(p, ".wd", (el, e) => e.preventDefault(), "dragover");
@@ -74,10 +76,10 @@ function edit(p) {
 
 /* Shelf */
 D.fileIcon = f => `<svg viewBox="0 0 52 62" aria-hidden="true"><path d="M4 2h30l14 14v44H4Z" fill="#fff"/><path d="M34 2v14h14Z" fill="#d5dfe0"/><rect x="0" y="32" width="38" height="17" rx="4" fill="${f.c}"/><text x="19" y="45" font-size="11.500" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">${esc(f.k)}</text></svg>`;
-D.keep = f => { if (!st.shelf.includes(f)) st.shelf.push(f); };
+D.keep = f => { if (!st.shelf.includes(f)) st.shelf.push(f); D.stir("alert"); };
 D.page("shelf", { phone: 40, draw(p) {
   const n = st.picked.size, some = st.shelf.length;
-  p.innerHTML = !some ? `<div class="well"><span>${icon("tray", 26)}<b>Drop files to keep them here</b></span></div>` :
+  p.innerHTML = !some ? `<div class="well"><span>${D.friend("stand", 2) || icon("tray", 26)}<b>Drop files to keep them here</b></span></div>` :
     `<div class="fs hs">${st.shelf.map((f, i) => `<button class="fi" data-f="${i}" aria-pressed="${st.picked.has(f)}"><span>${D.fileIcon(f)}</span><b>${esc(f.n)}</b></button>`).join("")}</div>` +
     foot(n ? `${n} selected` : `${some} ${some === 1 ? "item" : "items"}`, (n > 1 ? `<button class="t" data-b="zip">Compress</button>` : "") + `<button class="i bl" data-b="air" aria-label="AirDrop">${icon("airdrop", 15)}</button><button class="i" data-b="share" aria-label="Share">${icon("share", 14)}</button><button class="i" data-b="rm" aria-label="Remove">${icon("xcircle", 14)}</button>` + btn("drag", `Drag ${n || "All"}`, "layers", "p"));
   on(p, "[data-f]", b => { const f = st.shelf[b.dataset.f]; st.picked.has(f) ? st.picked.delete(f) : st.picked.add(f); D.draw(); });
@@ -103,7 +105,7 @@ key(e) { if (e.key === " ") { $("#play").click(); return true; } } });
 let find = "";
 const clips = box => {
   const list = st.clips.filter(c => c.t.toLowerCase().includes(find.toLowerCase()));
-  box.innerHTML = list.map(c => `<div class="ln" data-c="${st.clips.indexOf(c)}"><button class="go">${icon(c.i, 13)}<b>${esc(c.t)}</b></button><span class="cap">${c.s}</span><button class="i ${c.pin ? "on" : "hv"}" data-pin aria-label="Pin">${icon(c.pin ? "pinFill" : "pin", 12)}</button></div>`).join("") || `<p class="mt">${find ? "No matches" : S.record ? "Copy something" : "The history is off"}</p>`;
+  box.innerHTML = list.map(c => `<div class="ln" data-c="${st.clips.indexOf(c)}"><button class="go">${icon(c.i, 13)}<b>${esc(c.t)}</b></button><span class="cap">${c.s}</span><button class="i ${c.pin ? "on" : "hv"}" data-pin aria-label="Pin">${icon(c.pin ? "pinFill" : "pin", 12)}</button></div>`).join("") || `<p class="mt">${find || !S.record ? "" : D.friend("stand", 2) + "<br>"}${find ? "No matches" : S.record ? "Copy something" : "The history is off"}</p>`;
   on(box, ".go", b => D.copy(st.clips[b.parentNode.dataset.c].t, st.clips[b.parentNode.dataset.c].s));
   on(box, "[data-pin]", b => { const c = st.clips[b.parentNode.dataset.c]; c.pin = !c.pin; st.clips.sort((a, z) => !!z.pin - !!a.pin); clips(box); });
 };
@@ -131,9 +133,9 @@ D.page("actions", { h: 314, draw(p) {
 /* To-do */
 D.page("todo", { phone: 80, draw(p) {
   const open = st.todos.filter(t => !t.done), done = st.todos.filter(t => t.done);
-  p.innerHTML = `<label class="fd">${icon("plus", 13)}<input placeholder="Add a to-do" aria-label="Add a to-do">${icon("countdown", 13)}</label><div class="li sc">${[...open, ...done].map(t => `<div class="ln to ${t.done ? "dn" : ""}"><button class="go" data-t="${st.todos.indexOf(t)}"><i class="ck">${t.done ? icon("check", 9) : ""}</i><b>${esc(t.t)}</b></button><span class="cap">${t.d || ""}</span></div>`).join("")}</div>` + foot(`${open.length} open${done.length ? `&nbsp; ${done.length} done below` : ""}`, done.length ? '<button class="t" data-b="c">Clear Done</button>' : "");
+  p.innerHTML = `<label class="fd">${icon("plus", 13)}<input placeholder="Add a to-do" aria-label="Add a to-do">${icon("countdown", 13)}</label><div class="li sc">${[...open, ...done].map(t => `<div class="ln to ${t.done ? "dn" : ""}"><button class="go" data-t="${st.todos.indexOf(t)}"><i class="ck">${t.done ? icon("check", 9) : ""}</i><b>${esc(t.t)}</b></button><span class="cap">${t.d || ""}</span></div>`).join("") || `<p class="mt">${D.friend("sleep", 2)}<br>Nothing to do</p>`}</div>` + foot(`${open.length} open${done.length ? `&nbsp; ${done.length} done below` : ""}`, done.length ? '<button class="t" data-b="c">Clear Done</button>' : "");
   const input = p.querySelector("input"); input.onkeydown = e => { if (e.key === "Enter" && input.value.trim()) { st.todos.unshift({ t: input.value.trim() }); D.draw(); $("#page input").focus(); } };
-  on(p, "[data-t]", b => { const t = st.todos[b.dataset.t]; t.done = !t.done; D.draw(); }); on(p, "[data-b]", () => { st.todos = open; D.draw(); });
+  on(p, "[data-t]", b => { const t = st.todos[b.dataset.t]; t.done = !t.done; if (t.done) D.earn(t, 3); D.draw(); }); on(p, "[data-b]", () => { st.todos = open; D.draw(); });
 } });
 
 /* Notes */
@@ -168,7 +170,7 @@ function detail(p, k) {
 let lastStat = 0;
 D.page("stats", { h: () => st.stat || Object.values(S.figures).filter(Boolean).length > 4 ? 314 : 210, phone: 150, enter() { st.stat = ""; }, draw(p) {
   if (st.stat) detail(p, st.stat);
-  else p.innerHTML = `<div class="g4 fig sc">${Object.keys(FIG).filter(k => S.figures[k]).map(k => `<button class="cd" data-k="${k}"><h6>${icon(FIG[k][1], 12)}${FIG[k][0]}<i>${icon("right", 9)}</i></h6><div data-v="${k}">${tile[k](st.load)}</div></button>`).join("") || '<p class="mt">Every figure is hidden</p>'}</div>` + foot(S.every === 1 ? "Every second, only while this tab is open" : `Every ${S.every} seconds, only while this tab is open`, btn("app", "Activity Monitor", "out"));
+  else p.innerHTML = `<div class="g4 fig sc">${Object.keys(FIG).filter(k => S.figures[k]).map(k => `<button class="cd" data-k="${k}"><h6>${icon(FIG[k][1], 12)}${FIG[k][0]}<i>${icon("right", 9)}</i></h6><div data-v="${k}">${tile[k](st.load)}</div></button>`).join("") || '<p class="mt">Every figure is hidden</p>'}</div>` + foot(D.friend(st.load.cpu >= 70 ? "pant" : st.load.cpu >= 35 ? "run" : "stand", 1.5) + (S.every === 1 ? "Every second, only while this tab is open" : `Every ${S.every} seconds, only while this tab is open`), btn("app", "Activity Monitor", "out"));
   on(p, "[data-k]", b => { if (b.dataset.k === "devices") return D.visit("devices"); st.stat = b.dataset.k; D.refresh(); });
   on(p, "[data-b]", b => { if (b.dataset.b === "back") { st.stat = ""; D.refresh(); } else D.toast(`Opens ${b.textContent} on your Mac`); });
 }, tick() {
@@ -176,7 +178,7 @@ D.page("stats", { h: () => st.stat || Object.values(S.figures).filter(Boolean).l
   const l = st.load, r = (v, d, a, b) => clamp(v + (Math.random() - .5) * d, a, b);
   l.cpu = r(l.cpu, 14, 8, 62); l.gpu = r(l.gpu, 12, 15, 70); l.memory = r(l.memory, .3, 8.8, 11); l.down = r(l.down, 5, .4, 22); l.up = r(l.up, 90, 40, 700);
   st.trail.push(clamp(st.trail.at(-1) + (Math.random() - .5) * .1, .38, .66)); st.trail.shift();
-  if (st.stat) { const box = $("#page .sc"), y = box.scrollTop; D.draw(); $("#page .sc").scrollTop = y; } else for (const k of ["cpu", "gpu", "memory", "network"]) { const el = $(`#page [data-v=${k}]`); if (el) el.innerHTML = tile[k](l); }
+  if (st.stat) { const box = $("#page .sc"), y = box.scrollTop; D.draw(); $("#page .sc").scrollTop = y; } else for (const k of ["cpu", "gpu", "memory", "network"]) { const el = $(`#page [data-v=${k}]`); if (el) el.innerHTML = tile[k](l); } const pet = $("#page .foot .cat"); if (pet) pet.dataset.pose = l.cpu >= 70 ? "pant" : l.cpu >= 35 ? "run" : "stand";
 } });
 
 /* Claude */
