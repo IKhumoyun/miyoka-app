@@ -1,6 +1,13 @@
 // Made by scripts/changelog.py from docs/CHANGELOG.md. Change that file, not this one.
 window.CHANGES = [
  {
+  "version": "1.5.0",
+  "date": "25 December 2026",
+  "changes": [
+   "**Buy the author a coffee.** If you like Miyoka, say thanks on taps.so: in Settings → About, in the menu bar menu or on the website. Miyoka stays free, and never asks by itself."
+  ]
+ },
+ {
   "version": "1.4.0",
   "date": "25 December 2026",
   "changes": [

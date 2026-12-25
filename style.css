@@ -77,6 +77,8 @@ dialog{border:0;border-radius:28px;padding:26px 30px 30px;width:min(460px,calc(1
 @media(max-height:850px) and (min-width:1081px){#download{left:auto;right:24px;translate:none}}
 
 /* If your Mac won't open Miyoka */
+#remind{margin:18px 0 0;padding:14px 16px;border-radius:14px;background:#fff3d0;color:var(--ink);font-size:16px}
+#remind[hidden]{display:none}
 .stuck{margin:14px 0 0!important;font-size:16px;text-align:left}
 .steps{list-style:none;margin:0;padding:0;color:var(--ink);font-size:17px;counter-reset:s}.steps>li{counter-increment:s;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px 56px;align-items:center;margin:0;padding:36px 0;border-bottom:2px solid var(--mist)}.steps>li:first-child{padding-top:0}.steps h2{font-size:30px}.steps h2::before{content:counter(s) ". "}.steps li p{margin-top:10px;color:var(--soft)}
 .pic{background:linear-gradient(#9ddcd3,#e2f5e6);border-radius:22px;padding:30px 20px;display:grid;place-items:center;font-size:14px;line-height:1.4}.pic>div{background:#f6f6f7;border-radius:18px;box-shadow:0 14px 34px #0b2b2940;padding:20px;width:min(100%,260px)}

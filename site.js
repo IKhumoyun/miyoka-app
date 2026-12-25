@@ -33,9 +33,12 @@ $("#version").textContent = release.version ? `version ${release.version}` : "";
 $("#file").href = release.file || "Miyoka.dmg";
 if (release.size) $("#file").textContent = `Download Miyoka (${release.size})`;
 const step = link => { $("#ask-step").hidden = link; $("#link-step").hidden = !link; };
-if (coffee) $("#buy").href = coffee;
-$("#download").onclick = () => { $("#thanks").textContent = "Here is your download"; step(!coffee); dialog.showModal(); };
-$("#buy").onclick = () => { $("#thanks").textContent = "Thank you! Here is your download"; step(true); };
+if (coffee) { $("#buy").href = coffee; all("[data-coffee]").forEach(a => a.href = coffee); }
+// Once more, gently, when the download starts; not to those who just went to buy one.
+let bought = false;
+$("#file").addEventListener("click", () => { $("#thanks").textContent = "Miyoka is on her way"; $("#remind").hidden = bought || !coffee; });
+$("#download").onclick = () => { $("#remind").hidden = true; $("#thanks").textContent = "Here is your download"; step(!coffee); dialog.showModal(); };
+$("#buy").onclick = () => { bought = true; $("#thanks").textContent = "Thank you! Here is your download"; step(true); };
 $("#later").onclick = () => { $("#thanks").textContent = "Here is your download"; step(true); };
 dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
 

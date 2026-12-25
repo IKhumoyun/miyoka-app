@@ -1,3 +1,3 @@
-// Yours to fill in: the address where people can buy you a coffee (Buy Me a Coffee, Ko-fi, Tirikchilik…).
-// While it is empty, the coffee step is skipped and people see the download link at once.
-window.CONFIG = { coffee: "" };
+// The address where people can buy the author a coffee. The app has the same one in AboutSettings.swift.
+// If it is empty, the coffee step is skipped and people see the download link at once.
+window.CONFIG = { coffee: "https://taps.so/khumoyun_codes" };
