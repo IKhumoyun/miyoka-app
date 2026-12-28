@@ -28,10 +28,16 @@ function list(query = "") {
 list(); $("#find").addEventListener("input", event => list(event.target.value));
 
 /* Download: a coffee first, then the link. */
-const release = window.RELEASE || {}, coffee = (window.CONFIG || {}).coffee, dialog = $("#coffee");
+// Windows visitors get the installer; everyone can switch to the other one.
+const release = window.RELEASE || {}, forPC = window.RELEASE_WINDOWS, coffee = (window.CONFIG || {}).coffee, dialog = $("#coffee");
 $("#version").textContent = release.version ? `version ${release.version}` : "";
-$("#file").href = release.file || "Miyoka.dmg";
-if (release.size) $("#file").textContent = `Download Miyoka (${release.size})`;
+let pc = !!forPC && /Windows/.test(navigator.userAgent);
+const offer = () => {
+  const r = pc ? forPC : release, name = pc ? "Windows" : "Mac";
+  $("#file").href = r.file || "Miyoka.dmg"; $("#file").textContent = `Download for ${name}${r.size ? ` (${r.size})` : ""}`; $("#download span").textContent = `Download for ${name}`;
+  $("#for-mac").hidden = pc; $("#for-windows").hidden = !pc; $("#other").hidden = !forPC; $("#other").textContent = `I need it for ${pc ? "Mac" : "Windows"}`;
+};
+offer(); $("#other").onclick = () => { pc = !pc; offer(); };
 const step = link => { $("#ask-step").hidden = link; $("#link-step").hidden = !link; };
 if (coffee) { $("#buy").href = coffee; all("[data-coffee]").forEach(a => a.href = coffee); }
 // Once more, gently, when the download starts; not to those who just went to buy one.

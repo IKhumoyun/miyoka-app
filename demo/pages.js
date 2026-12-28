@@ -95,6 +95,7 @@ const WORDS = [
   ["We folded the news into paper boats", "Set them down where the harbour floats", "Every wish has a tiny sail", "Every wind has a tale to tell", "", "Drift away, drift away", "Come back to me another day"],
   ["Platform four and the lights are low", "One more song and it’s time to go", "City sleeps with its windows on", "Half the night is already gone", "", "Last train home, last train home", "Humming a tune so I’m not alone"],
 ];
+D.WORDS = WORDS;
 const wordAt = () => Math.floor(st.music.at / 6);
 const lyrics = () => !S.lyrics ? `<div class="ly lq"><p>Get lyrics from LRCLIB.net? It receives the title, artist and length of a song while its lyrics are open.</p>${btn("lyrics", "Turn On")}</div>` :
   `<div class="ly"><div>${Array.from({ length: Math.ceil(D.song()[3] / 6) }, (_, i) => `<button data-l="${i}">${WORDS[st.music.i][i % 7] || "♪"}</button>`).join("")}</div></div>`;

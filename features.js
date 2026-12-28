@@ -37,4 +37,6 @@ window.FEATURES = [
     "A tour with Miyoka on the first launch, if you want one", "Pick your look in the welcome, and hear what it costs the battery", "Says why before macOS asks for a permission", 
     "Opens on hover, click, swipe or a shortcut", "Pages at the top, below or on the left", "Reorder pages, or hide them", "Swipe between pages with two fingers", "Pin it open", "Ten themes with moving pictures, from falling snow to a neon grid", "A light one on paper", "Glass background with a transparency slider", "Works on every display",
     "Banner when you plug in or run low", "Banner when AirPods connect", "Reminder before a meeting, with a Join button", "Volume and brightness in the notch", "Lock the keyboard to clean it", "Updates itself, unless you switch that off", "A list of what each version brought", "Send feedback or an idea on Telegram or GitHub", "A crash report you can read and pass on, never sent by itself", "Reads well with VoiceOver"] },
+  { name: "On Windows", about: "The same Miyoka, for Windows 10 and 11.", items: [
+    "A notch drawn at the top of your screen", "Or an island that floats below the edge", "The closed island shows the time, the weather, a timer and more", "A thin line over your windows, so tabs stay free", "Glass that blurs what is behind it", "Shares files through Windows", "Installs without an administrator"] },
 ];

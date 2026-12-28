@@ -1,6 +1,13 @@
 // Made by scripts/changelog.py from docs/CHANGELOG.md. Change that file, not this one.
 window.CHANGES = [
  {
+  "version": "1.11.0",
+  "date": "28 December 2026",
+  "changes": [
+   "**Miyoka for Windows.** The same pages, themes, games and pet now run on Windows 10 and 11. She draws a notch of her own at the top of the screen, or an island that floats below the edge and shows the time, the weather, a timer and more while it is closed. Over your windows she becomes a thin line, so browser tabs stay free. The website has the installer and says what is not there yet."
+  ]
+ },
+ {
   "version": "1.10.0",
   "date": "26 December 2026",
   "changes": [
