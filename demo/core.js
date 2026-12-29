@@ -30,7 +30,7 @@ Object.defineProperty(D, "current", { get: () => current });
 D.STANDARD = 210; D.TALL = 314;
 function size() {
   const def = pages[current], own = typeof def.h === "function" ? def.h() : def.h || D.STANDARD, small = innerWidth < 720;
-  const wide = Math.max(676, S.place === "top" && !def.bare ? 2 * (24 + 30 * D.row().length) + 180 : 0);
+  const wide = Math.max(676, S.place !== "top" || def.bare ? 0 : window.OS?.windows ? 30 * (D.row().length + 5) + 80 : 2 * (24 + 30 * D.row().length) + 180); // no camera to keep clear of on Windows
   return [Math.min(wide, innerWidth - 32), own + (inTools(current) && !def.bare ? 34 : 0) + (small ? def.phone ?? 60 : 0)];
 }
 D.fit = () => {
@@ -63,7 +63,7 @@ D.header = () => {
     D.on(bar, "[data-tab]", b => visit(b.dataset.tab)); D.on(bar, ".add", () => D.settings("tabs"));
     D.on(bar, "[data-seg]", b => { S.layout = b.dataset.v; visit(S.layout === "tiles" ? "tools" : current); });
   }
-  D.fit();
+  D.words?.($("#hd")); D.words?.(bar); D.fit();
 };
 D.seg = (name, options, chosen) => `<div class="seg" role="group">${options.map(([v, label, title]) => `<button data-seg="${name}" data-v="${v}" aria-pressed="${String(v) === String(chosen)}" ${title ? `aria-label="${title}"` : ""}>${label}</button>`).join("")}</div>`;
 D.btn = (id, label, icon, kind = "") => `<button class="b ${kind}" data-b="${id}">${icon ? D.icon(icon, 12) : ""}${label}</button>`;
@@ -74,7 +74,7 @@ document.addEventListener("input", e => { if (e.target.matches?.(".sl")) { const
 
 D.draw = () => {
   const def = pages[current]; page.className = "p-" + current; notch.classList.toggle("bare", !!def.bare);
-  def.draw(page); if (notch.classList.contains("open")) def.tick?.(0, 0); D.paintCats();
+  def.draw(page); D.words?.(page); if (notch.classList.contains("open")) def.tick?.(0, 0); D.paintCats();
 };
 D.show = key => {
   if (key === "tools" && S.layout === "tabs" && D.tools().length) key = D.tools().includes(lastTool) ? lastTool : D.tools()[0];
@@ -126,7 +126,7 @@ notch.addEventListener("wheel", e => {
   const row = D.row(), i = row.indexOf(inTools(current) ? "tools" : current); swiped = now; const to = row[i + Math.sign(sum)]; sum = 0; if (to) visit(to);
 }, { passive: false });
 
-D.toast = text => { const el = $("#toast"); el.textContent = text; el.classList.add("on"); clearTimeout(D.toasting); D.toasting = setTimeout(() => el.classList.remove("on"), 2600); };
+D.toast = text => { const el = $("#toast"); el.textContent = D.word?.(text) ?? text; el.classList.add("on"); clearTimeout(D.toasting); D.toasting = setTimeout(() => el.classList.remove("on"), 2600); };
 D.frame = time => {
   const passed = Math.min(.1, (time - last) / 1000); last = time;
   if (D.isOpen()) pages[current].tick?.(Math.max(0, time - began) / 1000, passed);

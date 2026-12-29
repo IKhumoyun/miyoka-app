@@ -1,5 +1,14 @@
+// Mac or Windows: the page has both words, and shows one. The visitor's own system decides, until they switch;
+// index.html?windows and ?mac choose too, for links. style.css hides what is for the other one (classes m and w).
+{
+const asked = location.search.match(/[?&](mac|windows)\b/)?.[1] || (location.hash === "#windows" ? "windows" : ""); let kept = null;
+try { if (asked) localStorage.setItem("system", asked); kept = localStorage.getItem("system"); } catch {}
+const windows = asked || kept ? (asked || kept) === "windows" : /Windows/.test(navigator.userAgent);
+window.OS = { windows, name: windows ? "Windows" : "Mac", say: (mac, win) => windows ? win : mac }; document.documentElement.dataset.os = windows ? "windows" : "mac";
+document.addEventListener("DOMContentLoaded", () => { const title = document.querySelector("title[data-windows]"); const own = title?.dataset[windows ? "windows" : "mac"]; if (own) document.title = own; });
+}
 // Light, dark or snow. Loaded in the head, so the page is painted in the right look from the start.
-// The choice stays in this browser; without one, the page follows the Mac's own light or dark.
+// The choice stays in this browser; without one, the page follows the computer's own light or dark.
 {
 const root = document.documentElement, still = matchMedia("(prefers-reduced-motion:reduce)"), night = matchMedia("(prefers-color-scheme:dark)");
 const LOOKS = {

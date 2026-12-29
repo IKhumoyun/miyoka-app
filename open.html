@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>If your Mac won’t open Miyoka</title>
+<title data-windows="If Windows won’t open Miyoka">If your Mac won’t open Miyoka</title>
 <meta name="description" content="macOS and Windows stop Miyoka the first time you open it. How to allow it, step by step.">
 <meta property="og:title" content="If your Mac won’t open Miyoka">
 <meta property="og:image" content="https://ikhumoyun.github.io/miyoka-app/img/share.jpg">
@@ -18,10 +18,12 @@
 <!-- The same steps are in docs/OPENING.md, which GitHub shows. Change both together. -->
 <header class="band news-top">
   <a class="brand" href="index.html"><img src="icon.svg" alt="" width="28" height="28">Miyoka</a>
-  <h1>If your Mac won’t open Miyoka</h1>
-  <p>Miyoka is not registered with Apple yet, so macOS stops it the first time. Allow it once, in four short steps. The words can differ a little between versions of macOS. <a href="#windows">On Windows?</a></p>
+  <h1><span class="m">If your Mac won’t open Miyoka</span><span class="w">If Windows won’t open Miyoka</span></h1>
+  <p><span class="m">Miyoka is not registered with Apple yet, so macOS stops it the first time. Allow it once, in four short steps. The words can differ a little between versions of macOS.</span><span class="w">Miyoka is not registered with Microsoft yet, so Windows stops the installer the first time. Allow it once, in two short steps.</span></p>
+  <p class="os"><span class="m">Not on a Mac? <a href="?windows">Switch to Windows</a></span><span class="w">Not on Windows? <a href="?mac">Switch to Mac</a></span></p>
 </header>
 <main id="opening" class="band">
+  <div class="m">
   <ol class="steps">
     <li><div><h2>Close the message</h2><p>Click <b>Done</b>. On some versions it is Cancel or OK. Don’t click Move to Trash.</p></div>
       <div class="pic" role="img" aria-label="The macOS message “Miyoka” Not Opened, with the Done button marked"><div class="alert"><img src="icon.svg" alt="" width="52" height="52"><b>“Miyoka” Not Opened</b><span>Apple could not verify “Miyoka” is free of malware that may harm your Mac or compromise your privacy.</span><i class="hit">Done</i><i>Move to Trash</i></div></div></li>
@@ -32,9 +34,8 @@
     <li><div><h2>Say yes once more</h2><p>Click <b>Open Anyway</b> (or <b>Open</b>) and enter your Mac’s password. Miyoka opens, and macOS remembers your choice.</p></div>
       <div class="pic" role="img" aria-label="macOS asks whether to open Miyoka, with the Open Anyway button marked"><div class="alert"><img src="icon.svg" alt="" width="52" height="52"><b>Open “Miyoka”?</b><i class="hit">Open Anyway</i><i>Done</i></div></div></li>
   </ol>
-  <section id="windows">
-    <h2 class="on-pc">If Windows won’t open Miyoka</h2>
-    <p>Miyoka is not registered with Microsoft yet, so Windows stops the installer the first time. Allow it once, in two steps.</p>
+  </div>
+  <section id="windows" class="w">
     <ol class="steps">
       <li><div><h2>Click More info</h2><p>In the blue window that says Windows protected your PC. The browser may ask before that whether to keep the file: choose <b>Keep</b>.</p></div>
         <div class="pic" role="img" aria-label="The Windows message Windows protected your PC, with More info marked"><div class="smart"><b>Windows protected your PC</b><span>Microsoft Defender SmartScreen prevented an unrecognized app from starting.</span><i class="hit">More info</i></div></div></li>
@@ -45,11 +46,13 @@
   <section class="more">
     <h2>Still stuck?</h2>
     <div>
-      <details><summary>Open Anyway isn’t there</summary><p>Drag Miyoka into Applications, open it from there, then look again. The button stays for about an hour after you try to open the app.</p></details>
-      <details><summary>It stopped opening after an update</summary><p>Delete Miyoka from Applications, <a href="index.html">download it again from here</a> and drag it into Applications. If macOS stops it, allow it with the four steps above. Your notes and settings stay.</p></details>
-      <details><summary>It says Miyoka is damaged</summary><p>Don’t allow it. Delete that copy and <a href="index.html">download it again from here</a>. If it still says so, tell us <a href="https://t.me/khumoyun_codes">on Telegram</a> or <a href="https://github.com/IKhumoyun/miyoka-app/issues">on GitHub</a>.</p></details>
-      <details><summary>My Mac is from work or school</summary><p>It may not allow apps like this. Ask the person who looks after it.</p></details>
-      <details><summary>Is it safe to allow?</summary><p>macOS is telling you that Apple has not checked this app, and that is true. Allow it only if you trust its author and downloaded it from this website or from <a href="https://github.com/IKhumoyun/miyoka-app">our GitHub page</a>. This allows Miyoka alone; your Mac keeps checking every other app. <a href="https://support.apple.com/en-us/102445">What Apple says about it.</a></p></details>
+      <details class="m"><summary>Open Anyway isn’t there</summary><p>Drag Miyoka into Applications, open it from there, then look again. The button stays for about an hour after you try to open the app.</p></details>
+      <details class="w"><summary>Run anyway isn’t there</summary><p>Click <b>More info</b> first; the button appears after that. If your browser removed the file, download it again and choose <b>Keep</b>.</p></details>
+      <details class="w"><summary>My antivirus stops it</summary><p>New programs that few people have yet are often stopped at first. Make sure the file came from this website, then allow it there, or <a href="https://t.me/khumoyun_codes">tell us</a>.</p></details>
+      <details class="m"><summary>It stopped opening after an update</summary><p>Delete Miyoka from Applications, <a href="index.html">download it again from here</a> and drag it into Applications. If macOS stops it, allow it with the four steps above. Your notes and settings stay.</p></details>
+      <details class="m"><summary>It says Miyoka is damaged</summary><p>Don’t allow it. Delete that copy and <a href="index.html">download it again from here</a>. If it still says so, tell us <a href="https://t.me/khumoyun_codes">on Telegram</a> or <a href="https://github.com/IKhumoyun/miyoka-app/issues">on GitHub</a>.</p></details>
+      <details><summary>My <span class="m">Mac</span><span class="w">PC</span> is from work or school</summary><p>It may not allow apps like this. Ask the person who looks after it.</p></details>
+      <details><summary>Is it safe to allow?</summary><p><span class="m">macOS is telling you that Apple has not checked this app, and that is true.</span><span class="w">Windows is telling you that it does not know this app and its author yet, and that is true.</span> Allow it only if you trust its author and downloaded it from this website or from <a href="https://github.com/IKhumoyun/miyoka-app">our GitHub page</a>. This allows Miyoka alone; <span class="m">your Mac keeps checking every other app. <a href="https://support.apple.com/en-us/102445">What Apple says about it.</a></span><span class="w">Windows keeps checking every other app.</span></p></details>
     </div>
   </section>
 </main>

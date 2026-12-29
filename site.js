@@ -28,14 +28,14 @@ function list(query = "") {
 list(); $("#find").addEventListener("input", event => list(event.target.value));
 
 /* Download: a coffee first, then the link. */
-// Windows visitors get the installer; everyone can switch to the other one.
 const release = window.RELEASE || {}, forPC = window.RELEASE_WINDOWS, coffee = (window.CONFIG || {}).coffee, dialog = $("#coffee");
-$("#version").textContent = release.version ? `version ${release.version}` : "";
-let pc = !!forPC && /Windows/.test(navigator.userAgent);
+$("#version").textContent = (OS.windows && window.RELEASE_WINDOWS || release).version ? `version ${(OS.windows && window.RELEASE_WINDOWS || release).version}` : "";
+// The page's own system first (mode.js); the other one is a click away.
+let pc = !!forPC && OS.windows;
 const offer = () => {
   const r = pc ? forPC : release, name = pc ? "Windows" : "Mac";
   $("#file").href = r.file || "Miyoka.dmg"; $("#file").textContent = `Download for ${name}${r.size ? ` (${r.size})` : ""}`; $("#download span").textContent = `Download for ${name}`;
-  $("#for-mac").hidden = pc; $("#for-windows").hidden = !pc; $("#other").hidden = !forPC; $("#other").textContent = `I need it for ${pc ? "Mac" : "Windows"}`;
+  $("#for-mac").hidden = pc; $("#for-windows").hidden = !pc; $("#other").hidden = !forPC; $("#other").textContent = pc ? "Not on Windows? Get it for Mac" : "Not on a Mac? Get it for Windows";
 };
 offer(); $("#other").onclick = () => { pc = !pc; offer(); };
 const step = link => { $("#ask-step").hidden = link; $("#link-step").hidden = !link; };
@@ -50,6 +50,7 @@ dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
 
 /* The film: one big button first, the browser's own controls once it plays. Nothing loads before the click. */
 const film = $("#film"), play = $("#play");
+if (OS.windows) { film.src = "miyoka-windows.mp4"; film.poster = "img/film-windows.webp"; }
 film.controls = false; play.hidden = false;
 play.onclick = () => { play.hidden = true; film.controls = true; film.focus({ preventScroll: true }); film.scrollIntoView({ block: "center" }); film.play().catch(() => {}); };
 // Nothing floats over the picture while it plays.

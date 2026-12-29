@@ -1,21 +1,21 @@
 // Miyoka, the cat who lives in the notch and shows visitors around. Her words are all in STEPS and PLACES.
 {
-const $ = selector => document.querySelector(selector), { st, S } = D;
+const $ = selector => document.querySelector(selector), { st, S } = D, or = OS.say;
 const count = window.FEATURES.reduce((sum, group) => sum + group.items.length, 0);
 
 /* `tab` is the page she opens, `done` says when the visitor has tried it. */
 const STEPS = [
-  { say: "Hey, I’m Miyoka! I live inside your notch, and my home can help you get more done. Want to look around?", next: "Show me around" },
-  { tab: "shelf", name: "the shelf", say: "This is my shelf. Drag a file from the desktop up into the notch, or just click one.", done: () => st.shelf.length, yay: "Caught it! I’ll keep it safe while you find where it belongs. Then drag it out, zip it or AirDrop it." },
-  { tab: "media", name: "music", say: "I love a good tune. Press play! It’s silent here, but I’ll dance anyway.", done: () => st.music.on, yay: "Look at me go! In the app this is your own Spotify, Apple Music or YouTube." },
+  { say: or("Hey, I’m Miyoka! I live inside your notch, and my home can help you get more done. Want to look around?", "Hey, I’m Miyoka! No notch on your PC? I bring my own, and it can help you get more done. Want to look around?"), next: "Show me around" },
+  { tab: "shelf", name: "the shelf", say: "This is my shelf. Drag a file from the desktop up into the notch, or just click one.", done: () => st.shelf.length, yay: `Caught it! I’ll keep it safe while you find where it belongs. Then drag it out, zip it or ${or("AirDrop", "share")} it.` },
+  { tab: "media", name: "music", say: "I love a good tune. Press play! It’s silent here, but I’ll dance anyway.", done: () => st.music.on, yay: `Look at me go! In the app this is your own ${or("Spotify, Apple Music or YouTube", "Spotify, YouTube or another player")}.` },
   { tab: "timer", name: "the timer", say: "Time to focus? Press Start and I’ll run along with you.", done: () => st.timer.on || st.watch.on, yay: "Off we go! When the time is up, I jump up and tell you to take a break." },
   { tab: "world", name: "the world clock", say: "Friends far away? Drag the ruler to see when it’s a good hour to call them.", done: () => D.world.shift, yay: "See? Every city moves together. No more waking people up at 4 in the morning." },
-  { tab: "teleprompter", name: "the teleprompter", say: "Giving a talk? Press Start and your words roll by right under the camera.", done: () => st.prompter.on, yay: "Just right. Your eyes stay on your audience, and your secret is safe with me." },
+  { tab: "teleprompter", name: "the teleprompter", say: `Giving a talk? Press Start and your words roll by ${or("right under the camera", "at the top of the screen, near your webcam")}.`, done: () => st.prompter.on, yay: "Just right. Your eyes stay on your audience, and your secret is safe with me." },
   { tab: "typing", name: "typing", say: "Paws on the keyboard! Click the words and type the first few.", done: () => st.typing.typed.length >= 6 || st.typing.result, yay: "Fast fingers! The app remembers your best score. I only have paws, so no contest." },
   { tab: "zen", name: "a breath", say: "Now rest a little. Press Begin and breathe with the circle. I’ll nap beside you.", done: () => st.zen.from && performance.now() - st.zen.from > 9000, yay: "Mmm. One slow breath and the day already feels softer." },
   { tab: "darts", name: "darts", say: "Bad day? Press Play, then click three times: across, down, power.", done: () => st.darts.left < 5, yay: "Ha! Feel better? You choose the name on the tag." },
   { tab: "pet", name: "my room", say: "And this is my room! Throw me the yarn, or pick a game to play with me.", done: () => st.care.yarn !== null || st.care.mood !== 64, yay: "Again! Again! Winning games earns me treats, you know." },
-  { tab: "settings", name: "settings", say: "Not to your taste? Click the gear, up in the right corner, and change anything you like.", done: () => D.settingsOpen },
+  { tab: "settings", name: "settings", say: or("Not to your taste? Click the gear, up in the right corner, and change anything you like.", "Not to your taste? Click the gear, up in the right corner. Under Shape I turn into a floating island!"), done: () => D.settingsOpen },
   { say: `That was only a taste: every icon up there works, and there are ${count} things to do in here. Take me home with the orange button. I don’t eat much!`, next: "See all " + count, end: true },
 ];
 const LAST = STEPS.length - 1;
@@ -24,8 +24,8 @@ const LAST = STEPS.length - 1;
 const PLACES = [
   ["#look", "I’m in a film! And below are real pictures of my home."],
   ["#features", `All ${count} things, counted by paw. Search for the one you need.`],
-  ["#privacy", "I keep secrets. Your files and notes never leave your Mac."],
-  ["#questions", "macOS is shy with strangers. One click on Open Anyway and I’m in."],
+  ["#privacy", `I keep secrets. Your files and notes never leave your ${or("Mac", "PC")}.`],
+  ["#questions", or("macOS is shy with strangers. One click on Open Anyway and I’m in.", "Windows is shy with strangers. More info, then Run anyway, and I’m in.")],
 ];
 
 let step = 0, praised = false, happyUntil = 0;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Miyoka for Mac and Windows</title>
+<title data-mac="Miyoka for Mac" data-windows="Miyoka for Windows">Miyoka for Mac and Windows</title>
 <meta name="description" content="Miyoka turns the notch of your MacBook into a shelf, a player, a timer and many more small tools. Free, for Mac and Windows. Try it right on this page.">
 <meta property="og:title" content="Miyoka: your MacBook’s notch, put to work">
 <meta property="og:description" content="A shelf for files, music controls, timers, a teleprompter, a pixel pet and more, one hover away. Free for macOS 14 and later, and Windows 10 and 11.">
@@ -20,7 +20,7 @@
 </head>
 <body>
 
-<!-- The working notch, a copy of the app's (demo/). It stays at the top edge, as on a Mac. -->
+<!-- The working notch, a copy of the app's (demo/). It stays at the top edge, as on a Mac; demo/windows.js makes it the one of Windows. -->
 <div id="notch" class="open" role="region" aria-label="Miyoka, to try">
   <button id="ears" aria-label="Open the notch"></button>
   <div id="inside">
@@ -59,11 +59,12 @@
   </svg>
 
   <div id="top" class="pitch">
-    <h1>Your MacBook’s notch, put to work</h1>
+    <h1><span class="m">Your MacBook’s notch, put to work</span><span class="w">A notch for your PC, put to work</span></h1>
+    <p class="os"><span class="m">Not on a Mac? <a href="?windows" data-goatcounter-click="switch-windows">Switch to Windows</a></span><span class="w">Not on Windows? <a href="?mac" data-goatcounter-click="switch-mac">Switch to Mac</a></span></p>
     <div class="talk">
       <button id="miyoka" aria-label="Pet Miyoka the cat"><canvas class="cat" data-pet="cat" data-ink="#0f3f3c" data-pose="stand" width="16" height="15"></canvas></button>
       <div class="bubble">
-        <p id="say-miyoka" aria-live="polite">Hey, I’m Miyoka! I live inside your notch, and my home can help you get more done. Want to look around?</p>
+        <p id="say-miyoka" aria-live="polite"><span class="m">Hey, I’m Miyoka! I live inside your notch, and my home can help you get more done. Want to look around?</span><span class="w">Hey, I’m Miyoka! No notch on your PC? I bring my own, and it can help you get more done. Want to look around?</span></p>
         <div class="choose"><button id="next">Show me around</button><button id="skip" hidden>Stop tour</button><span id="steps"></span></div>
       </div>
     </div>
@@ -80,7 +81,7 @@
     <div><b data-count="features"></b><span>features, listed below one by one</span></div>
     <div><b data-count="pages"></b><span>pages in the notch, each with a switch to hide it</span></div>
     <div><b>0</b><span>accounts to create and ads to look at</span></div>
-    <div><b>Free</b><span>for macOS 14 or later, on Apple silicon and Intel, and for Windows 10 and 11</span></div>
+    <div><b>Free</b><span><span class="m">for macOS 14 or later, on Apple silicon and Intel</span><span class="w">for Windows 10 and 11, and for the Mac too</span></span></div>
   </section>
 
   <section id="look" class="band">
@@ -88,48 +89,51 @@
     <div class="shots">
       <figure class="wide"><div class="film"><video id="film" src="miyoka.mp4" poster="img/film.webp" width="1920" height="1080" preload="none" controls playsinline aria-label="A one-minute film of a day with Miyoka and the cat who lives in it, with its words on the picture"></video>
         <button id="play" data-goatcounter-click="film" data-goatcounter-title="Played the film" hidden aria-label="Play the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12Z"/></svg></button></div>
-        <figcaption><h3>A day with Miyoka</h3><p>Files, music with lyrics, a timer, a teleprompter, ten themes, and a cat who joins in with all of it. There is music too, so mind your volume.</p></figcaption></figure>
-      <figure><div class="stage s2"><img src="img/media.webp" alt="The player in the open notch, with artwork, a seek bar and volume" loading="lazy"></div>
-        <figcaption><h3>Music without the window</h3><p>Artwork and bars sit beside the camera while something plays. Hover for the full player.</p></figcaption></figure>
-      <figure><div class="stage s3"><img src="img/stats.webp" alt="System stats: CPU, GPU, memory, swap, disk, network, battery and devices" loading="lazy"></div>
+        <figcaption><h3>A day with Miyoka</h3><p>Files, music with lyrics, a timer, <span class="m">a teleprompter, ten themes,</span><span class="w">a floating island, ten themes,</span> and a cat who joins in with all of it. There is music too, so mind your volume.</p></figcaption></figure>
+      <figure class="wide w"><div class="stage s8"><img src="img/windows-island.webp" alt="The closed island at the top of the screen, with the cat, the time, the weather, a timer and the song that plays" loading="lazy"></div>
+        <figcaption><h3>Or let her float</h3><p>On Windows the notch can be an island. Closed, it shows the time, the weather, a timer, your music and more; you choose what, and in which order.</p></figcaption></figure>
+      <figure><div class="stage s2"><img class="m" src="img/media.webp" alt="The player in the open notch, with artwork, a seek bar and volume" loading="lazy"><img class="w" src="img/windows-media.webp" alt="The player in the open notch, with artwork, a seek bar and volume" loading="lazy"></div>
+        <figcaption><h3>Music without the window</h3><p>Artwork and bars sit <span class="m">beside the camera</span><span class="w">in the closed notch</span> while something plays. Hover for the full player.</p></figcaption></figure>
+      <figure><div class="stage s3"><img class="m" src="img/stats.webp" alt="System stats: CPU, GPU, memory, swap, disk, network, battery and devices" loading="lazy"><img class="w" src="img/windows-stats.webp" alt="System stats: CPU, GPU, memory, swap, disk, network, battery and devices" loading="lazy"></div>
         <figcaption><h3>Know why the fan is on</h3><p>Click any figure for its chart and the apps behind it. It measures only while you look.</p></figcaption></figure>
-      <figure><div class="stage s4"><img src="img/actions.webp" alt="Quick actions: dark mode, keyboard light, microphone, Trash, disks and more" loading="lazy"></div>
-        <figcaption><h3>Ten chores, one click each</h3><p>Dark mode, microphone, Trash, disks, hidden files. No digging in System Settings.</p></figcaption></figure>
-      <figure><div class="stage s5"><img src="img/pet.webp" alt="A pixel cat asking to play, with food, mood and energy" loading="lazy"></div>
+      <figure><div class="stage s4"><img class="m" src="img/actions.webp" alt="Quick actions: dark mode, keyboard light, microphone, Trash, disks and more" loading="lazy"><img class="w" src="img/windows-actions.webp" alt="Quick actions: dark mode, microphone, Recycle Bin, disks and more" loading="lazy"></div>
+        <figcaption><h3><span class="m">Ten</span><span class="w">Nine</span> chores, one click each</h3><p>Dark mode, microphone, <span class="m">Trash</span><span class="w">Recycle Bin</span>, disks, hidden files. No digging in <span class="m">System Settings</span><span class="w">Settings</span>.</p></figcaption></figure>
+      <figure><div class="stage s5"><img class="m" src="img/pet.webp" alt="A pixel cat asking to play, with food, mood and energy" loading="lazy"><img class="w" src="img/windows-pet.webp" alt="A pixel cat asking to play, with food, mood and energy" loading="lazy"></div>
         <figcaption><h3>Miyoka minds your breaks</h3><p>She runs while you focus and jumps up when time is out. Feed her, play four small games together, or choose a dog or a dino and name them yourself.</p></figcaption></figure>
-      <figure><div class="stage s6"><img src="img/notes.webp" alt="Quick notes: a list of notes beside the open one" loading="lazy"></div>
-        <figcaption><h3>Notes before you forget</h3><p>Open the notch and type. It saves itself, on your Mac.</p></figcaption></figure>
-      <figure><div class="stage s7"><img src="img/claude.webp" alt="A Claude Code permission request with Allow and Deny buttons" loading="lazy"></div>
+      <figure><div class="stage s6"><img class="m" src="img/notes.webp" alt="Quick notes: a list of notes beside the open one" loading="lazy"><img class="w" src="img/windows-notes.webp" alt="Quick notes: a list of notes beside the open one" loading="lazy"></div>
+        <figcaption><h3>Notes before you forget</h3><p>Open the notch and type. It saves itself, on your <span class="m">Mac</span><span class="w">PC</span>.</p></figcaption></figure>
+      <figure><div class="stage s7"><img class="m" src="img/claude.webp" alt="A Claude Code permission request with Allow and Deny buttons" loading="lazy"><img class="w" src="img/windows-claude.webp" alt="A Claude Code permission request with Allow and Deny buttons" loading="lazy"></div>
         <figcaption><h3>Answer Claude from the notch</h3><p>Coding with Claude Code? Read the command and allow or deny it without leaving your editor.</p></figcaption></figure>
     </div>
   </section>
 
   <section id="features" class="band deep">
     <div class="split"><h2>All <span data-count="features"></span> features</h2>
-      <label>Find one<input id="find" type="search" placeholder="AirDrop, battery, pet…" autocomplete="off"></label></div>
+      <label>Find one<input id="find" type="search" placeholder="Timer, battery, pet…" autocomplete="off"></label></div>
     <p id="found" role="status"></p>
     <div id="list"></div>
   </section>
 
   <section id="privacy" class="band">
-    <h2>What’s yours stays on your computer</h2>
+    <h2>What’s yours stays on your <span class="m">Mac</span><span class="w">PC</span></h2>
     <div class="columns">
-      <div><h3>Kept only on your computer</h3><p>Files on the shelf, notes, to-dos, clipboard history, screen time, scripts and photos. There is no account and no server of ours.</p></div>
+      <div><h3>Kept only on your <span class="m">Mac</span><span class="w">PC</span></h3><p>Files on the shelf, notes, to-dos, clipboard history, screen time, texts to read aloud and photos. There is no account and no server of ours.</p></div>
       <div><h3>Off until you say so</h3><p>Clipboard history, screen time, weather, lyrics and Claude Code start switched off. The camera runs only while the mirror is open.</p></div>
-      <div><h3>What uses the internet</h3><p>Weather asks Open-Meteo about your city. Currency gets rates from Frankfurter; your amounts are never sent. Lyrics come from LRCLIB, which gets the title, artist and length of a song while its lyrics are open. Spotify likes work only if you connect Spotify. To find new versions, Miyoka asks GitHub; you can switch that off. Miyoka sends no feedback or crash reports: it copies your message, and you post it on Telegram or GitHub yourself. The app counts nothing about you. The website counts visits and downloads with GoatCounter, without cookies.</p></div>
+      <div><h3>What uses the internet</h3><p>Weather asks Open-Meteo about your city. Currency gets rates from Frankfurter; your amounts are never sent. Lyrics come from LRCLIB, which gets the title, artist and length of a song while its lyrics are open.<span class="m"> Spotify likes work only if you connect Spotify.</span> To find new versions, Miyoka asks GitHub; you can switch that off. Miyoka sends no feedback<span class="m"> or crash reports</span><span class="w"></span>: it copies your message, and you post it on Telegram or GitHub yourself. The app counts nothing about you. The website counts visits and downloads with GoatCounter, without cookies.</p></div>
     </div>
   </section>
 
   <section id="questions" class="band ask">
     <h2>Before you install</h2>
     <div>
-      <details open><summary>My Mac says it can’t open Miyoka. What now?</summary><p>Miyoka is not registered with Apple yet, so macOS stops it the first time. Open <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. You do this once. <a href="open.html">See each step with pictures.</a></p></details>
-      <details><summary>Windows says it protected my PC. What now?</summary><p>Miyoka is not registered with Microsoft yet, so Windows stops the installer the first time. Click <b>More info</b>, then <b>Run anyway</b>. You do this once. <a href="open.html#windows">See both steps with pictures.</a></p></details>
-      <details><summary>Which computers does it work on?</summary><p>Any Mac with macOS 14 Sonoma or later, Apple silicon or Intel; there it is made for MacBooks with a notch. And PCs with Windows 10 (1809 or later) or Windows 11, where Miyoka draws a notch of her own, or a floating island.</p></details>
-      <details><summary>Is it the same on Windows?</summary><p>Nearly. The pages, themes, games and Miyoka herself are the same, and the closed island can also show the time, the weather or a timer. Not there yet: Calendar and Reminders, combining PDFs on the shelf, liking songs on Spotify, PDF and Word files in the teleprompter, keyboard light, screen brightness, battery health, temperatures, and the battery of an earbud case. Instead of AirDrop and Quick Look it uses Windows’ own sharing and a simple preview.</p></details>
-      <details><summary>Will it drain my battery?</summary><p>It is built not to. Stats, screen lists and the camera work only while their page is open, and animations rest when the display sleeps.</p></details>
+      <details class="m" open><summary>My Mac says it can’t open Miyoka. What now?</summary><p>Miyoka is not registered with Apple yet, so macOS stops it the first time. Open <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. You do this once. <a href="open.html">See each step with pictures.</a></p></details>
+      <details class="w" open><summary>Windows says it protected my PC. What now?</summary><p>Miyoka is not registered with Microsoft yet, so Windows stops the installer the first time. Click <b>More info</b>, then <b>Run anyway</b>. You do this once. <a href="open.html#windows">See both steps with pictures.</a></p></details>
+      <details><summary>Which <span class="m">Macs</span><span class="w">PCs</span> does it work on?</summary><p><span class="m">Any Mac with macOS 14 Sonoma or later, Apple silicon or Intel. It is made for MacBooks with a notch.</span><span class="w">Any PC with Windows 10 (1809 or later) or Windows 11. Your screen needs no notch: Miyoka draws one, or a floating island.</span> <span class="m">There is also <a href="?windows">Miyoka for Windows</a>.</span><span class="w">There is also <a href="?mac">Miyoka for the Mac</a>.</span></p></details>
+      <details class="w"><summary>Does the notch cover my browser tabs?</summary><p>No. Over a window it becomes a thin line that lets clicks through, and in full screen it leaves. Rest the pointer on the line and it opens. If you like it bigger, Settings → General keeps its full size.</p></details>
+      <details class="w"><summary>Is it the same as on the Mac?</summary><p>Nearly. The pages, themes, games and Miyoka herself are the same, and the closed island can also show the time, the weather or a timer. Not there yet: Calendar and Reminders, combining PDFs on the shelf, liking songs on Spotify, PDF and Word files in the teleprompter, keyboard light, screen brightness, battery health, temperatures, and the battery of an earbud case. Instead of AirDrop and Quick Look it uses Windows’ own sharing and a simple preview.</p></details>
+      <details><summary>Will it drain my battery?</summary><p>It is built not to. Stats and the camera work only while their page is open, and animations rest when the display sleeps.</p></details>
       <details><summary>It has too much. Can I make it smaller?</summary><p>Yes. New installs begin with a handful of pages. Turn others on in Settings → Tabs, drag them into your order, or put the rare ones behind one Tools icon.</p></details>
-      <details><summary>How do I get a new version?</summary><p>Miyoka updates itself. It looks for a new version every few hours and installs it when you leave the computer idle, on a Mac also when you quit. You can check yourself, or switch this off, in Settings → General. <a href="changes.html">See what each version brought.</a></p></details>
+      <details><summary>How do I get a new version?</summary><p>Miyoka updates itself. It looks for a new version every few hours and installs it when you <span class="m">quit or leave the Mac idle</span><span class="w">are away from the PC</span>. You can check yourself, or switch this off, in Settings → General. <a href="changes.html">See what each version brought.</a></p></details>
       <details><summary>I found a bug, or I have an idea. Where do I tell you?</summary><p>In Miyoka, open Settings → Send Feedback. It copies your message and opens the <a href="https://t.me/khumoyun_codes">author’s Telegram channel</a>. If you prefer GitHub, <a href="https://github.com/IKhumoyun/miyoka-app/issues">post it there</a>.</p></details>
     </div>
   </section>
@@ -137,13 +141,13 @@
   <section id="about" class="band about">
     <img src="icon.svg" alt="" width="132" height="132" loading="lazy">
     <div><h2>About Miyoka</h2>
-      <p>Miyoka is a pixel cat, and the app she lives in: a home for small tools in the notch of your MacBook. Khumoyun Inoyatov designs and builds it, and shares it for free.</p>
+      <p>Miyoka is a pixel cat, and the app she lives in: a home for small tools <span class="m">in the notch of your MacBook</span><span class="w">at the top of your screen</span>. Khumoyun Inoyatov designs and builds it, and shares it for free.</p>
       <p>On Telegram, Khumoyun writes in Uzbek about programming and a developer’s life.</p>
       <p class="out"><a href="https://taps.so/khumoyun_codes" data-coffee data-goatcounter-click="coffee" data-goatcounter-title="Went to buy a coffee">Buy the author a coffee</a><a href="https://t.me/khumoyun_codes">Telegram: khumoyun_codes</a><a href="https://github.com/IKhumoyun">GitHub: IKhumoyun</a></p></div>
   </section>
 </main>
 
-<footer class="band"><p><b>Miyoka</b> <span id="version"></span> · <a href="#about">About</a> · <a href="changes.html">What’s new</a> · <a href="https://taps.so/khumoyun_codes" data-coffee data-goatcounter-click="coffee" data-goatcounter-title="Went to buy a coffee">Buy the author a coffee</a></p><p>© 2026 Khumoyun Inoyatov. Free to use, at home and at work.</p><p>Media detection uses mediaremote-adapter (BSD-3-Clause). Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>. Lyrics from <a href="https://lrclib.net/">LRCLIB</a>. The notch above is a copy of the app made for this page: its songs, apps and figures are made up, and what you type stays in your browser. Mac and MacBook are trademarks of Apple Inc. Windows is a trademark of Microsoft.</p></footer>
+<footer class="band"><p><b>Miyoka</b> <span id="version"></span> · <a href="#about">About</a> · <a href="changes.html">What’s new</a> · <a href="https://taps.so/khumoyun_codes" data-coffee data-goatcounter-click="coffee" data-goatcounter-title="Went to buy a coffee">Buy the author a coffee</a></p><p>© 2026 Khumoyun Inoyatov. Free to use, at home and at work.</p><p><span class="m">Media detection uses mediaremote-adapter (BSD-3-Clause). </span>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>. Lyrics from <a href="https://lrclib.net/">LRCLIB</a>. The notch above is a copy of the app made for this page: its songs, apps and figures are made up, and what you type stays in your browser. Mac and MacBook are trademarks of Apple Inc. Windows is a trademark of Microsoft.</p><p class="os"><span class="m">You see the page for the Mac. <a href="?windows">Switch to Windows</a></span><span class="w">You see the page for Windows. <a href="?mac">Switch to Mac</a></span></p></footer>
 
 <div id="cover" hidden></div>
 <div id="toast" role="status"></div>
@@ -183,6 +187,7 @@
 <script src="demo/scene.js"></script>
 <script src="demo/charger.js"></script>
 <script src="demo/settings.js"></script>
+<script src="demo/windows.js"></script>
 <script src="demo/start.js"></script>
 <script src="guide.js"></script>
 <script src="count.js"></script>

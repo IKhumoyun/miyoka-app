@@ -133,3 +133,11 @@
 .light :is(.cd,.gm .cd,.g5 .cd,.mi button,.mi button:hover,.mn button:hover,.mn [aria-pressed=true],.ty [aria-pressed=true],.ty label.on,.sr p.on,.rd .now,.st .now,.kp button:not(.op,.eq),.fig h6 i){color:var(--ink)!important}.light .say{color:#f8f2e4!important}.light .br small{color:#0a746e!important}.light :is(.kp .op,.ts b,.tr1 strong,.tr1 b,.ds .on,.to1 .t[aria-pressed=true],.or){color:#b45309!important}.light :is(.kp .eq,.sr p.on i){background:#b45309!important;color:#fff!important}
 .light .lp em,.light .mn1 button{filter:brightness(.72)}#notch.light[data-place=left] #art::after{content:"";position:absolute;inset:0 auto 0 0;width:50px;background:#000}#notch.light[data-place=left] #hd::before{background:#30302f}
 .themed .nl [aria-pressed=true]{background:var(--lift2)!important}.light #hd{color:var(--ink)}.light #rl text{fill:var(--ink)!important}.light #rl [stroke="#fff"],.light #rl [stroke="#f2f2f0"]{stroke:#2a2620}
+/* The website's demo on Windows (windows.js); the app has its own in windows/ui/notch.css. */
+[data-os=windows] #notch.island{top:8px;border-radius:16px}[data-os=windows] #notch.island:not(.open,.power){width:var(--cw,270px)}[data-os=windows] #notch.island::before,[data-os=windows] #notch.island::after{display:none}[data-os=windows] #notch.island.open{border-radius:28px}[data-os=windows] #notch.island.power{border-radius:24px}[data-os=windows] #notch.island #inside{padding-top:12px}
+[data-os=windows] #ears.tells{justify-content:flex-start;padding:0 0 0 var(--from)!important}#ears .all{display:flex!important;flex:none;align-items:center;gap:14px;margin:0!important;white-space:nowrap;font-size:12.5px;font-weight:600;color:var(--dim);font-variant-numeric:tabular-nums}#ears .all>span,#ears .all .or{display:flex;align-items:center;gap:5px;margin:0!important}#ears .all b{color:var(--ink);font-size:12.5px}#ears .all .or,#ears .all .or b{color:#ff9f2e}
+[data-os=windows] #walk s{display:none}
+[data-os=windows] #settings .lights i{display:none}[data-os=windows] #sclose{position:absolute;right:14px;top:10px;left:auto;z-index:3}
+[data-os=windows] .shp button{max-width:180px}[data-os=windows] .shp .island b{top:7px;border-radius:9px}
+/* Settings: the grey text goes under its title (the player has an .lb too). */
+#pane .lb{display:block}

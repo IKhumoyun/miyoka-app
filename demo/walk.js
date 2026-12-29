@@ -8,7 +8,7 @@ let x = 20, face = 1, y = 0, act = null, script = [], loved = 0, before = "";
 
 const between = (a, b) => a + Math.random() * (b - a);
 // The camera takes the middle: the pet walks behind it, unseen, and never stops there.
-const CAMERA = 140, width = 270, INNER = [width / 2 - CAMERA / 2 - WIDE - 2, width / 2 + CAMERA / 2 + 2]; // where the two sides end at the camera
+const CAMERA = window.OS?.windows ? 0 : 140, width = 270, INNER = [width / 2 - CAMERA / 2 - WIDE - 2, width / 2 + CAMERA / 2 + 2]; // where the two sides end at the camera
 // From the left edge, or what lies there, to the clock or the bars on the right.
 const room = () => { const right = width - WIDE - 6 - (st.timer.on || st.watch.on ? 50 : st.music.on ? 22 : 0); return [S.whenPaused ? 34 : 6, right < INNER[1] ? INNER[0] : right]; }; // beside a clock the right side has no room
 const go = (to, speed = 28) => ({ k: "go", to, speed }), be = (pose, time, more) => ({ k: "be", pose, time, ...more });
@@ -23,7 +23,7 @@ const GAMES = {
   ball: () => { const [a, b] = room(), from = x < (a + b) / 2 ? a : b, to = from === a ? b : a; return [go(from), be("duck", .6, { turnTo: to, ball: to }), { k: "chase" }, be("alert", .8, { love: 1 }), be("stand", 1)]; },
   hunt: () => [be("stand", .4), { k: "hunt", time: between(3.5, 5) }, be("alert", .8, { love: 1 }), be("stand", 1.2)],
 };
-const home = () => side(false)[1], laps = () => { const [a, b] = room(); return Array.from({ length: S.walkTimes }, () => [go(b), be("stand", .6), go(a), be("stand", .6)]).flat(); };
+const home = () => CAMERA ? side(false)[1] : room()[0], laps = () => { const [a, b] = room(); return Array.from({ length: S.walkTimes }, () => [go(b), be("stand", .6), go(a), be("stand", .6)]).flat(); };
 let bag = [];
 const next = () => {
   if (st.timer.on || st.watch.on) return [go(far(), 58)]; // while you focus, it runs along

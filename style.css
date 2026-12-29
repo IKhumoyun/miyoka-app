@@ -111,5 +111,9 @@ dialog{border:0;border-radius:28px;padding:26px 30px 30px;width:min(460px,calc(1
 
 /* Windows: its message on the opening page, and the way to the other download */
 .pic .smart{background:#0a5fb4;color:#fff;border-radius:4px;padding:18px 20px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;font-size:13px;text-align:left}.smart b{font-size:17px;font-weight:500}.pic .smart i{padding:4px 12px;border:1px solid #ffffff80;border-radius:0;background:none;color:#fff}
-#windows{margin-top:56px}#windows>p{margin:8px 0 20px}
 #other{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+
+/* Mac or Windows (mode.js): each part for the other one is left out. */
+html:not([data-os=windows]) .w,html[data-os=windows] .m{display:none!important}
+.os{margin-top:10px!important;font-size:16px;color:var(--soft)}.os a{color:var(--ink);font-weight:700;text-underline-offset:3px}.touring .os{display:none}footer .os{color:inherit;font-size:14px}footer .os a{color:#fff}
+.wide .stage.s8{padding:0;min-height:0}.stage.s8 img{border-radius:0;filter:none}
